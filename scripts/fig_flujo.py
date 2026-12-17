@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).parents[1]
-ACC, GRAY, LIGHT, WARN = "#2f6fb0", "#555555", "#e8f0fa", "#fdf1e6"
+ACC, GRAY, LIGHT, WARN = "#257de0", "#666666", "#eef5fd", "#fef1ea"   # paleta de diapositiva (afmstruct.plots)
 
 
 def box(ax, x, y, w, h, title, body, fc=LIGHT, ec=ACC):
@@ -33,9 +33,9 @@ for x, (t, b) in zip(xs, items):
 for x0, x1 in zip(xs[:-1], xs[1:]):
     arrow(ax, (x0 + W + 0.01, Y + H / 2), (x1 - 0.01, Y + H / 2))
 box(ax, 1.17, 0.2, 2.07, 0.55, "Electronic-structure layer", "ωB97X-D4/def2-TZVP · QTAIM (Multiwfn): bond and ring CPs,\n∇$^2$ρ · DFT electrostatic potential → ppafm (dz$^2$ tip)",
-    fc="#eef6ee", ec="#3a8a3a")
+    fc="#e6f8f4", ec="#00b894")
 box(ax, 3.41, 0.2, 2.07, 0.55, "Validation before use", "simulation vs simulation · known molecules\n(PTCDA, H$_2$Pc, TOAT) · Δf(z) point spectra ·\ncriteria fixed before running",
-    fc=WARN, ec="#c77a2b")
+    fc=WARN, ec="#f47230")
 arrow(ax, (2.2, 0.76), (2.75, Y - 0.01))
 arrow(ax, (4.45, 0.76), (4.95, Y - 0.01))
 fig.savefig(ROOT / "results/figures/flujo_en.png", dpi=220, bbox_inches="tight")

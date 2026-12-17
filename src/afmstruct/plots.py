@@ -87,3 +87,22 @@ def zmin_figure(stack, zm: dict):
         ax.set_title(title)
         cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.02); cb.outline.set_visible(False)
     return fig
+
+
+# ---- Diapositivas (17-12): paleta de referencia de la skill dataviz (slots 1–3 validados en todas las parejas, modo
+# claro) y tipografía para PNG que se muestran a ~13 cm de ancho en una diapositiva 16:9.
+S_BLUE, S_ORANGE, S_AQUA = "#257de0", "#f47230", "#00b894"
+S_TEXT, S_TEXT2, S_GRID, S_NEUTRAL = "#191919", "#666666", "#e6e6e6", "#b3b3b3"
+S_SEQ = plt.get_cmap("Blues")
+
+
+def slide_style(base=11):
+    """Estilo para figuras de diapositiva: texto ≥ 10 pt a 100 %, ejes y rejilla discretos, sin marco superior/derecho."""
+    plt.rcParams.update({"figure.dpi": 100, "savefig.dpi": 220, "font.size": base, "axes.titlesize": base + 1,
+                         "axes.labelsize": base, "xtick.labelsize": base - 1, "ytick.labelsize": base - 1,
+                         "legend.fontsize": base - 1, "axes.edgecolor": S_NEUTRAL, "axes.labelcolor": S_TEXT,
+                         "text.color": S_TEXT, "xtick.color": S_TEXT2, "ytick.color": S_TEXT2,
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.axisbelow": True,
+                         "grid.color": S_GRID, "grid.linewidth": 0.6, "lines.linewidth": 2, "legend.frameon": False,
+                         "axes.titleweight": "bold", "figure.constrained_layout.use": True,
+                         "font.family": "DejaVu Sans"})

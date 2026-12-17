@@ -49,7 +49,7 @@ def paths(path):
 
 
 def main():
-    plots.style()
+    plots.slide_style(10)
     fig, axs = plt.subplots(2, 2, figsize=(7.2, 6.6)); axs = axs.ravel()
     norm = Normalize(0.0, 0.35)
     cmap = plt.get_cmap("viridis")
@@ -94,12 +94,12 @@ def main():
                                 arrowprops=dict(arrowstyle="-", color="#777777", lw=0.8), zorder=6)
                     lab += 1
             elif typ.startswith("(3,+1)"):
-                ax.scatter(*q[:2], marker="^", s=40, color="#f28e2b", edgecolor="black", lw=0.4, zorder=5)
+                ax.scatter(*q[:2], marker="^", s=40, color=plots.S_ORANGE, edgecolor="black", lw=0.4, zorder=5)
         ax.set_xlim(c0[0] - RADIO, c0[0] + RADIO); ax.set_ylim(c0[1] - RADIO, c0[1] + RADIO)
         ax.set_aspect("equal"); ax.axis("off"); ax.set_title(title, fontsize=13)
     sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
     cb = fig.colorbar(sm, ax=axs, fraction=0.03, pad=0.02); cb.set_label("ρ at bond critical point (a.u.)", fontsize=10)
-    fig.text(0.01, 0.02, "■ bond critical point (3,−1)   ▲ ring critical point (3,+1)   — bond paths   ·   ωB97X-D4/def2-TZVP, Multiwfn",
+    fig.text(0.01, -0.03, "■ bond critical point (3,−1)   ▲ ring critical point (3,+1)   — bond paths   ·   ωB97X-D4/def2-TZVP, Multiwfn",
              fontsize=9, color="#555555")
     fig.savefig(ROOT / "results/figures/qtaim_grafos_sitio_en.png", dpi=220, bbox_inches="tight")
     print("escrita qtaim_grafos_sitio_en.png")
