@@ -1,0 +1,37 @@
+# Datos crudos (solo lectura, no versionados)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/MANIFEST.csv
+data/processed/*
+!data/processed/README.md
+!data/processed/.gitkeep
+
+# Resultados pesados
+results/**/*.npy
+results/**/*.npz
+results/**/*.h5
+results/**/*.xsf
+results/**/*.cube
+sims/
+results/figures/galeria/*_canales.png
+
+# PDFs de referencia (derechos de autor)
+reference/papers/*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Secretos
+.env
+*.key
+
+# Descargas sueltas en la raíz (los datos crudos van a data/raw/)
+/*.zip
+/2026-SPM-Hackaton/
+!data/processed/bnlbox_2026_MANIFEST.csv
+!data/processed/bnlbox_2026_MANIFEST.json

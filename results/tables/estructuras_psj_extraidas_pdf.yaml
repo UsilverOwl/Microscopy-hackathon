@@ -1,0 +1,18 @@
+'4':
+  smiles: '*c1ccc2c(c1)c1ccc(C(=O)O)c3cc4c5c6c7c(cc(*)c6cc2c5c31)CCC7C4'
+  n_vertices: 33
+  n_enlaces: 40
+  n_dobles: 13
+  etiquetas_sin_identificar: 0
+'6':
+  smiles: C1=Cc2c(-c3ccccc3)c3cc(-c4ccc5c(c4)Cc4ccccc4-5)ccc3c3cccc(c23)C1
+  n_vertices: 36
+  n_enlaces: 43
+  n_dobles: 17
+  etiquetas_sin_identificar: 0
+'13':
+  smiles: '*Cc1cc2ccc(-c3cccc(-c4cc5c6c7c(cccc47)C=CC6C(C=O)C5*)c3)cc2c2ccc(*)cc12'
+  n_vertices: 41
+  n_enlaces: 48
+  n_dobles: 17
+  etiquetas_sin_identificar: 0

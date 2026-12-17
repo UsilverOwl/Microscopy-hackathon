@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(data/raw/**)"
+    ],
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(uptime)",
+      "Bash(nvidia-smi *)",
+      "Bash(python3 -I scripts/zotero_check.py)",
+      "Bash(python -I scripts/fase1_manifest.py verificar)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardia_bash.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
