@@ -22,11 +22,13 @@ la lectura.
 
 [8] For our site, NH2 and OH cannot be separated: their difference is smaller than what the tip stiffness and the rotamer change.
 
-[9] Adding the real electrostatic potential from DFT helps only a little.
+[9] With better physics, repulsion from the full DFT electron density plus real electrostatics, all groups become separable in simulation, and the model fits a known molecule clearly better.
 
-[10] So for molecule 4 we give a distribution, not a single group: OH is the most compatible, but H and NH2 are not excluded.
+[10] On the measured stack of molecule 4, though, hydrogen and hydroxyl still tie: we give a distribution, not a single group, because the tip itself is not calibrated.
 
-[11] A calibrated tip, electrostatic measurements and spectra on the site itself would settle it. Everything is reproducible in our repository.
+[11] We ran the same workflow on three more molecules: two proposed skeletons do not fit their images, and the one that fits shows the same limit.
+
+[12] A calibrated tip, electrostatic measurements and spectra on the site itself would settle it. Everything is reproducible in our repository.
 
 ## Español (para preparar)
 
@@ -46,8 +48,10 @@ la lectura.
 
 [8] En nuestro sitio, NH2 y OH no se pueden separar: su diferencia es menor que lo que cambian la rigidez de la punta y el rotámero.
 
-[9] Añadir el potencial electrostático real de la DFT ayuda solo un poco.
+[9] Con mejor física, la repulsión calculada desde la densidad electrónica completa más la electrostática real, todos los grupos se vuelven separables en simulación, y el modelo encaja claramente mejor con una molécula conocida.
 
-[10] Así que para la molécula 4 damos una distribución, no un único grupo: OH es el más compatible, pero no se descartan H ni NH2.
+[10] Pero en la pila medida de la molécula 4 hidrógeno e hidroxilo siguen empatados: damos una distribución, no un único grupo, porque la punta misma no está calibrada.
 
-[11] Una punta calibrada, medidas electrostáticas y curvas sobre el propio sitio lo decidirían. Todo es reproducible en nuestro repositorio.
+[11] Aplicamos el mismo flujo a tres moléculas más: dos esqueletos propuestos no encajan con su imagen, y el que encaja muestra el mismo límite.
+
+[12] Una punta calibrada, medidas electrostáticas y curvas sobre el propio sitio lo decidirían. Todo es reproducible en nuestro repositorio.

@@ -25,6 +25,7 @@ OUT = ROOT / "sims/paquete3/elec_dft"
 V3 = ROOT / cfg["variantes"]["salida"]
 GROUPS = ["H", "NH2", "OH", "SH"]
 AMP = 1.25
+TAB = "p18"   # prefijo de las tablas; p20_fdbm.py lo cambia para el FDBM
 Z0S = np.round(np.arange(3.0, 3.81, 0.2), 2)
 
 
@@ -54,7 +55,7 @@ def signo():
                 rows.append({"grupo": g, "cara": f, "z_A": zA, "pearson_dft_s_frente_xtb_s": float(np.corrcoef(x, y)[0, 1]),
                              "cociente_rms": float(np.sqrt((x ** 2).mean() / (y ** 2).mean()))})
     t = pd.DataFrame(rows); print(t.round(3).to_string(index=False), flush=True)
-    t.to_csv(ROOT / "results/tables/p18_signo_ffel.csv", index=False, float_format="%.4g")
+    t.to_csv(ROOT / f"results/tables/{TAB}_signo_ffel.csv", index=False, float_format="%.4g")
     return t
 
 
@@ -80,10 +81,10 @@ def separacion():
                     dab = np.median([np.linalg.norm(X[(A, k)] - X[(B, k)]) for k in (0.25, 0.5)])
                     rows.append({"carga_e": q, "cara": f, "z0_A": z0, "A": A, "B": B, "D_AB": dab, "d": dab / max(within[A], within[B])})
     t = pd.DataFrame(rows)
-    t.to_csv(ROOT / "results/tables/p18_separacion_detalle.csv", index=False, float_format="%.4g")
+    t.to_csv(ROOT / f"results/tables/{TAB}_separacion_detalle.csv", index=False, float_format="%.4g")
     s = t.groupby(["A", "B", "carga_e"]).d.agg(["median", "min", "max"]).unstack("carga_e").round(2)
     print(s.to_string(), flush=True)
-    s.to_csv(ROOT / "results/tables/p18_separacion.csv")
+    s.to_csv(ROOT / f"results/tables/{TAB}_separacion.csv")
     return t
 
 
@@ -106,7 +107,7 @@ def sitio_real():
                              "mejor": best, "mejor_menos_grupo": float(d.mean()), "sd": float(d.std(ddof=1)), "cortes_a_favor_mejor": int((d > 0).sum())})
             print(f"q {q} cara {f}: ZNCC global {reg.score:.4f}; sitio", pv.mean().round(4).to_dict(), flush=True)
     t = pd.DataFrame(rows)
-    t.to_csv(ROOT / "results/tables/p18_sitio_M4.csv", index=False, float_format="%.4g")
+    t.to_csv(ROOT / f"results/tables/{TAB}_sitio_M4.csv", index=False, float_format="%.4g")
     return t
 
 

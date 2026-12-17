@@ -285,3 +285,66 @@ sitio_conocidas:             # B3 (16-12): el método del sitio sobre moléculas
   busqueda_local_px: 4
   desfases_z_A: [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
   n_procesos: 4
+# E1 (17-12): el método del sitio en M1 (molécula 13 de la Fig. 10). Mismos parámetros que M4 salvo la molécula y el
+# sitio: el tercer comodín del SMILES, R sobre un anillo aromático (análogo al sitio de M4); los otros dos R quedan en H.
+variantes_M1:
+  salida: sims/paquete5/variantes_M1
+  tabla_geometria: results/tables/e1_variantes_M1_geometria.csv
+  tabla_pares: results/tables/e1_variantes_M1_pares.csv
+  independiente: {salida: sims/paquete5/variantes_M1_indep, semilla: 43}
+  smiles_con_R: "*Cc1cc2ccc(-c3cccc(-c4cc5c6c7c(cccc47)C=CC6C(C=O)C5*)c3)cc2c2ccc(*)cc12"
+  sitio: 2
+  margen_extra_A: 3.0
+  recorte_radio_A: 4.5
+  ruido_Hz: 0.25
+  ventana_z_sonda_A: [3.0, 5.0]
+aplicacion_M1:
+  experimento: M1
+  tabla: results/tables/e1_aplicacion_M1_sitio.csv
+  tabla_cortes: results/tables/e1_aplicacion_M1_sitio_cortes.csv
+  tabla_dif: results/tables/e1_aplicacion_M1_sitio_dif_vs_H.csv
+  desfases_z_A: [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+  n_procesos: 4
+  figura: results/figures/e1_aplicacion_M1_sitio.png
+  busqueda_local_px: 4
+variantes_M3:   # E2 (17-12): tercer comodín: R sobre el pireno (los otros dos R en H)
+  salida: sims/paquete5/variantes_M3
+  tabla_geometria: results/tables/e2_variantes_M3_geometria.csv
+  tabla_pares: results/tables/e2_variantes_M3_pares.csv
+  independiente: {salida: sims/paquete5/variantes_M3_indep, semilla: 43}
+  smiles_con_R: "*c1cc2c3c(cc4c(-c5cc(CC6=Cc7ccccc7C7=Cc8c(*)cccc8CC67)cc(-c6cc7cc(*)c8cccc9c(C(=O)O)cc(c6)c7c89)c5)cccc4c3c1)CC=C2"
+  sitio: 2
+  margen_extra_A: 3.0
+  recorte_radio_A: 4.5
+  ruido_Hz: 0.25
+  ventana_z_sonda_A: [3.0, 5.0]
+aplicacion_M3:
+  experimento: M3
+  z_rel_max_A: 3.9            # la pila llega a 6,2 Å; la simulación cubre ~5,7 Å: se usan los cortes hasta 3,9 Å (como M1)
+  tabla: results/tables/e2_aplicacion_M3_sitio.csv
+  tabla_cortes: results/tables/e2_aplicacion_M3_sitio_cortes.csv
+  tabla_dif: results/tables/e2_aplicacion_M3_sitio_dif_vs_H.csv
+  desfases_z_A: [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+  n_procesos: 4
+  figura: results/figures/e2_aplicacion_M3_sitio.png
+  busqueda_local_px: 4
+variantes_M7:   # E2 (17-12): el OH fenólico dibujado como tentativo, convertido en comodín; enlace N–N de la piridazina añadido a mano (la extracción vectorial lo pierde bajo las etiquetas)
+  salida: sims/paquete5/variantes_M7
+  tabla_geometria: results/tables/e2_variantes_M7_geometria.csv
+  tabla_pares: results/tables/e2_variantes_M7_pares.csv
+  independiente: {salida: sims/paquete5/variantes_M7_indep, semilla: 43}
+  smiles_con_R: "*c1c(C)c2c3c(c(C)cc4cc5ccc6c7c5c(c43)C(=CC7c3c-6nnc(C)c3C)C2)c1C(=O)O"
+  sitio: 0
+  margen_extra_A: 3.0
+  recorte_radio_A: 4.5
+  ruido_Hz: 0.25
+  ventana_z_sonda_A: [3.0, 5.0]
+aplicacion_M7:
+  experimento: M7
+  tabla: results/tables/e2_aplicacion_M7_sitio.csv
+  tabla_cortes: results/tables/e2_aplicacion_M7_sitio_cortes.csv
+  tabla_dif: results/tables/e2_aplicacion_M7_sitio_dif_vs_H.csv
+  desfases_z_A: [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+  n_procesos: 4
+  figura: results/figures/e2_aplicacion_M7_sitio.png
+  busqueda_local_px: 4

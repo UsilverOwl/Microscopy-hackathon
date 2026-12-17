@@ -36,12 +36,20 @@ SUF = ("" if TIP is None else f"_k{TIP[0]}_q{TIP[1]}") + ("" if PER_SLICE is Non
 def dfname(amp):
     return f"df_A{amp:.2f}.npz" if TIP is None else f"df_k{TIP[0]}_q{TIP[1]}_A{amp:.2f}.npz"
 VAL = yaml.safe_load(open(ROOT / "configs/validacion.yaml"))
-V, P, A, B, ML = cfg["variantes"], cfg["ppafm"], cfg["aplicacion"], cfg["busqueda"], cfg["metrica_local"]
+BLOQUE = sys.argv[sys.argv.index("--bloque") + 1] if "--bloque" in sys.argv else ""   # E1: p. ej. «_M1»
+V, P, A, B, ML = cfg["variantes" + BLOQUE], cfg["ppafm"], cfg["aplicacion" + BLOQUE], cfg["busqueda"], cfg["metrica_local"]
 GROUPS, FACES, AMPS = VAL["biblioteca_R"], cfg["registro"]["caras"], P["amplitudes_A"]
 OUT = ROOT / V["salida"]
 PX = P["paso_xy_A"]
 RAD = int(round(V["recorte_radio_A"] / PX))
 EXP = Stack.load(ROOT / "data/processed/pilas", A["experimento"])
+if "z_rel_max_A" in A:          # E2: pilas más altas que la simulación (M3: 6,2 Å) se recortan a los cortes cercanos
+    import dataclasses
+    _k = (EXP.z_A - EXP.z_A[0]) <= A["z_rel_max_A"] + 1e-6
+    EXP = dataclasses.replace(EXP, **{f: (getattr(EXP, f)[_k] if getattr(EXP, f) is not None and np.ndim(getattr(EXP, f)) >= 1
+                                          and len(getattr(EXP, f)) == len(_k) else getattr(EXP, f))
+                                    for f in ("z_A", "df_Hz", "df_aligned_Hz", "current", "shift_px", "noise_Hz", "noise_fast_Hz",
+                                              "offset_Hz", "scans")})
 MASK = molecule_mask_stack(EXP.df_Hz)
 SIG = ML["log_sigma_A"] / EXP.dx_A
 EXP_LOG = log_stack(EXP.df_Hz, SIG)

@@ -98,17 +98,34 @@ Known molecules H$_2$Pc and TOAT on Au(111): measured Δf tracks the DFT density
 :::
 ::::
 
-## Real electrostatics helps only a little
+## Better physics separates the groups — in simulation
 
-![](../../results/figures/c2_electrostatica_en.png){height=68%}
+![](../../results/figures/fdbm_en.png){height=60%}
 
-DFT electrostatic potential in the simulation (dz$^2$ tip, as in Lieske 2025): NH$_2$–OH rises from 1.0 to 1.45, still below separable.
+\small Full-density model (Pauli repulsion from the DFT electron density, as recommended by ppafm 2024) fits measured TOAT clearly better (0.84 vs 0.74). With it plus DFT electrostatics, all pairs at the molecule-4 site become separable in simulation (NH$_2$–OH 2.4, against the tip-stiffness spread; without electrostatics they are not).
+
+\srcnote{ppafm 2024 (FDBM: A = 12, β = 1.2) · Ellner et al. 2019 · Lieske 2025}
 
 ## Molecule 4: no assignment
 
-![](../../results/figures/nb02_sitio_M4_en.png){height=62%}
+![](../../results/figures/nb02_sitio_M4_en.png){height=58%}
 
-\small H, NH$_2$ and OH tie within the spread between heights; with DFT electrostatics OH leads on both faces (+0.006 over H, inside the spread). **Answer: OH most compatible; H and NH$_2$ not excluded** — a distribution, not a single group.
+\small H, NH$_2$ and OH tie within the spread between heights. With the best model (full density + DFT electrostatics), H leads on both faces and OH stays within the spread; that electrostatic term also worsens the overall fit, so the tip is not calibrated. **Answer: H and OH most compatible, NH$_2$ less so — a distribution, not a single group.**
+
+## Other molecules: the skeleton check comes first
+
+:::: columns
+::: {.column width="58%"}
+![](../../results/figures/moleculas_en.png){width=100%}
+:::
+::: {.column width="42%"}
+\vspace{1em}
+
+- Same workflow, no code changes, on molecules 2, 13 and 1 of the article.
+- Molecules 13 and 1: the proposed skeleton does not fit (ZNCC < 0.3) — the site is not interpreted.
+- Molecule 2 fits best (0.43): its tentative OH is compatible but, again, not distinguishable from H.
+:::
+::::
 
 ## What would settle it
 
@@ -173,3 +190,4 @@ Different (charged) tip: right group 82 %; different conformation: 64 % and prob
 - Weigend & Ahlrichs (2005) *Phys. Chem. Chem. Phys.* 7, 3297. doi:10.1039/b508541a
 - Hirshfeld (1977) *Theor. Chim. Acta* 44, 129. doi:10.1007/BF00549096
 - Lieske (2025) PhD thesis, Univ. Regensburg. doi:10.5283/epub.77605
+- Ellner, Pou, Pérez (2019) *ACS Nano* 13, 786. doi:10.1021/acsnano.8b08209

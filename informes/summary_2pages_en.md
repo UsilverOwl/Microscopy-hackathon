@@ -25,13 +25,11 @@ SMILES → geometry (GFN2-xTB, gas phase) → simulated image (ppafm 0.4.1, CO t
 
 ## Validation: how much the method can discriminate
 
-**Simulation against simulation** (10 groups, 200 cases per condition, 95 % intervals by resampling over groups). With a charged tip, the group is recovered in 0.825 [0.60–0.98] of cases, against 0.10 by chance. With a different conformation, in 0.635 [0.37–0.87], and then the probabilities are no longer calibrated (ECE 0.33 against a threshold of 0.15). A substituent is never mistaken for H (180 of 180).
+**Simulation against simulation** (10 groups, 200 cases per condition). With a charged tip, the group is recovered in 0.825 [0.60–0.98] of cases, against 0.10 by chance. With a different conformation, in 0.635 [0.37–0.87], and then the probabilities are no longer calibrated (ECE 0.33 against a threshold of 0.15). A substituent is never mistaken for H (180 of 180).
 
-**Known molecule (PTCDA on Ag(111), one image, 24 candidates).** PTCDA ranks 3rd and meets the preset criterion (top 3). But first is perylene, its skeleton without the two anhydride groups, 0.030 higher (no noise estimate: a single image). The order depends on the mask: restricting it to the molecule's interior (15 px erosion, about 2 Å; a later check, not preset) puts PTCDA 1st, 0.035 ahead of perylene. The method recognises the skeleton but has not robustly shown that it can tell the functional groups from their absence.
+**Known molecule (PTCDA, 24 candidates).** PTCDA ranks 3rd (criterion: top 3); its skeleton without anhydrides (perylene) scores higher on the full mask and lower on the interior one (later check): the method recognises the skeleton but does not robustly tell functional groups from their absence.
 
-**Decoys, images.** The article's structure ranks 2nd of 19, behind the same molecule without COOH (0.012, indistinguishable from zero).
-
-**Δf(z) point spectra.** They take a minute each, free of the hours-long drift of the stacks. The simulator reproduces the repulsive part, but the measured attraction between 2 and 4 Å is 3.5–3.9 times the simulated one. Even so, the article's structure fits best of 19 candidates (3.40 Hz against 3.50 for the runner-up) (99.6 % of resamplings, optimistic because placement is fixed). The runner-up is again the molecule without COOH: the result is consistent with the proposed skeleton and says nothing about the carboxyl group.
+**Decoys and Δf(z) point spectra.** The article's structure ranks 2nd of 19 in images and 1st in the spectra, both times behind or next to the same molecule without COOH: consistent with the skeleton, silent on the carboxyl. Measured attraction is 3.5–3.9 times the simulated one.
 
 ## Result for molecule 4
 
@@ -42,6 +40,8 @@ SMILES → geometry (GFN2-xTB, gas phase) → simulated image (ppafm 0.4.1, CO t
 **Largely, yes.** Using the simulations of the ten groups at the site, we compared the difference between two groups with how much the image of one group changes with tip stiffness and rotamer, with contrast normalised as ZNCC sees it. Of 45 pairs, 9 separate (OCH3, COOH, H–CH3), 23 are marginal and 13 do not. **NH2 vs OH does not separate** (0.68, threshold 1); H vs OH and NH2 are marginal. Measured noise is not the limit. The xTB charges that ppafm uses for a charged tip give one fifth to one half of the ωB97X-D4 electrostatic potential 3 Å from the site: simulated electrostatics is not reliable.
 
 **On measured molecules of known structure** (TOAT and H2Pc on Au(111)) we changed one atom at a site and applied the same method: the true structure ranks 1st in all 12 face/amplitude combinations. It clearly rejects C=S and sp3 CH2, but C=O vs C=NH and meso N vs CH stay within the spread between heights at the main pose. Atom by atom, Δf follows the DFT electron density 3 Å above (Spearman 0.86 over 18 symmetry classes) but does not separate heteroatoms from carbon. **In these two molecules on Au(111) the image follows shape and density, not element**; N/C contrast has been seen in other systems (Lieske 2025, thesis, p. 49), which our simulator, lacking reliable electrostatics, would not reproduce. We found no public Δf(z) stacks of aromatics with –OH, –NH2 or –CH3 to validate further.
+
+**Better physics and more molecules (17 Dec).** With Pauli repulsion computed from the DFT electron density (ppafm's full-density model), measured TOAT is reproduced better (0.84 vs 0.74), and with it plus DFT electrostatics all pairs at the site separate in simulation (NH2–OH 2.4). On the measured molecule-4 stack there is still no assignment: H first, OH within the spread, and the electrostatic term worsens the overall fit (the tip is not calibrated). The same workflow, without code changes, was applied to molecules 2, 13 and 1 of the article: the skeleton fits for molecule 2 (0.43) but not for 13 or 1 (< 0.3, site not interpretable); for molecule 2 its tentative OH is compatible but not distinguishable from H.
 
 ## Limits and what would resolve them
 

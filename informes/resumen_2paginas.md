@@ -25,13 +25,11 @@ SMILES → geometría (GFN2-xTB, fase gas) → imagen simulada (ppafm 0.4.1, pun
 
 ## Validación: cuánto puede discriminar el método
 
-**Simulación contra simulación** (10 grupos, 200 casos por condición, intervalos del 95 % por remuestreo por grupo). Con una punta cargada, el grupo se acierta en 0,825 [0,60–0,98] de los casos, frente a 0,10 del azar. Con otra conformación, en 0,635 [0,37–0,87], y entonces las probabilidades dejan de estar calibradas (ECE 0,33 frente a un umbral de 0,15). Un sustituyente nunca se confunde con H (180 de 180).
+**Simulación contra simulación** (10 grupos, 200 casos por condición). Con una punta cargada, el grupo se acierta en 0,825 [0,60–0,98] de los casos, frente a 0,10 del azar. Con otra conformación, en 0,635 [0,37–0,87], y entonces las probabilidades dejan de estar calibradas (ECE 0,33 frente a un umbral de 0,15). Un sustituyente nunca se confunde con H (180 de 180).
 
-**Molécula conocida (PTCDA sobre Ag(111), una imagen, 24 candidatas).** PTCDA queda 3.ª y cumple el criterio fijado (entre las 3 primeras). Pero la primera es el perileno, su esqueleto sin los dos grupos anhídrido, 0,030 por encima (sin estimación de ruido: una sola imagen). El orden depende de la máscara: con la máscara reducida al interior de la molécula (erosión de 15 px, unos 2 Å, prueba posterior, no fijada antes) PTCDA pasa a 1.ª, 0,035 por delante del perileno. El método reconoce el esqueleto, pero no ha demostrado de forma robusta distinguir los grupos funcionales de su ausencia.
+**Molécula conocida (PTCDA, 24 candidatas).** PTCDA queda 3.ª (criterio: entre las 3 primeras); su esqueleto sin anhídridos (perileno) puntúa más con la máscara completa y menos con la interior (prueba posterior): el método reconoce el esqueleto, pero no distingue de forma robusta los grupos de su ausencia.
 
-**Señuelos en imagen.** La estructura del artículo queda 2.ª de 19, tras la misma molécula sin COOH (0,012, indistinguible de cero).
-
-**Curvas puntuales Δf(z).** Se miden en un minuto, sin la deriva de horas de las pilas. El simulador reproduce la parte repulsiva, pero la atracción medida entre 2 y 4 Å es 3,5–3,9 veces la simulada. Aun así, la estructura del artículo es la que mejor encaja de 19 candidatas (3,40 Hz frente a 3,50 de la segunda) (99,6 % de los remuestreos, optimista porque fija la colocación). La segunda es otra vez la molécula sin COOH: el resultado es compatible con el esqueleto propuesto y no dice nada del carboxilo.
+**Señuelos y curvas puntuales Δf(z).** La estructura del artículo queda 2.ª de 19 en imagen y 1.ª en las curvas, en los dos casos tras o junto a la misma molécula sin COOH: compatible con el esqueleto, nada sobre el carboxilo. La atracción medida es 3,5–3,9 veces la simulada.
 
 ## Resultado sobre la molécula 4
 
@@ -42,6 +40,8 @@ SMILES → geometría (GFN2-xTB, fase gas) → imagen simulada (ppafm 0.4.1, pun
 **En buena parte, sí.** Con las simulaciones de los diez grupos comparamos, en el sitio, la diferencia entre dos grupos con lo que cambia la imagen de un mismo grupo al variar la rigidez de la punta y el rotámero, con el contraste normalizado como lo ve la ZNCC. De 45 parejas, 9 se separan (OCH3, COOH, H–CH3), 23 son marginales y 13 no. **NH2 frente a OH no se separa** (0,68, umbral 1); H frente a OH y NH2 queda en la zona marginal. El ruido medido no es lo que limita. Las cargas de xTB que usa ppafm para la punta cargada dan entre un quinto y la mitad del potencial electrostático de ωB97X-D4 a 3 Å del sitio: la electrostática simulada no es fiable.
 
 **En moléculas medidas de estructura conocida** (TOAT y H2Pc sobre Au(111)), cambiamos un átomo del sitio y aplicamos el mismo método: la estructura verdadera queda 1.ª en las 12 combinaciones de cara y amplitud. Descarta con margen C=S y CH2 sp3, pero C=O frente a C=NH y N frente a CH en posición meso quedan dentro de la dispersión entre alturas con la pose principal. Átomo por átomo, Δf sigue a la densidad electrónica DFT a 3 Å (Spearman 0,86 sobre 18 clases de simetría), pero no separa heteroátomos de carbonos. **En estas dos moléculas sobre Au(111), la imagen sigue a la forma y la densidad, no al elemento**; en otros sistemas se ha visto contraste N/C (Lieske 2025, tesis, p. 49) que nuestro simulador, sin electrostática fiable, no reproduciría. No encontramos datos públicos de pilas Δf(z) de aromáticos con –OH, –NH2 o –CH3 para validar más.
+
+**Mejor física y más moléculas (17-12).** Con la repulsión de Pauli calculada desde la densidad DFT (modelo de densidad completa de ppafm), TOAT medido se reproduce mejor (0,84 frente a 0,74), y con ella más la electrostática DFT todas las parejas del sitio se separan en simulación (NH2–OH 2,4). En la pila real de la molécula 4 sigue sin asignarse: H primero, OH dentro de la dispersión, y el término electrostático empeora el encaje global (la punta no está calibrada). El mismo flujo, sin cambiar código, se aplicó a las moléculas 2, 13 y 1 del artículo: el esqueleto encaja en la 2 (0,43) pero no en la 13 ni en la 1 (< 0,3, sitio no interpretable); en la 2, su OH tentativo es compatible pero no se distingue de H.
 
 ## Límites y qué los resolvería
 

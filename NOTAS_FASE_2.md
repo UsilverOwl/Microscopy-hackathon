@@ -1080,6 +1080,95 @@ Interpretación:
 - Que el ajuste global empeore sugiere que el coeficiente −0,1 o la forma dz² no son los adecuados para esta punta; no se ajustaron.
 - Cautelas: 4 grupos (los que tienen DFT); un confórmero por grupo; sin sustrato; la dispersión molesta solo incluye la rigidez (no es la misma métrica que B1 v3, que incluía confórmeros); las pruebas de signo de la v1 hechas a mano no tienen script (la de v3 sí, en `p18`).
 
+## D1: mapa z* en el sitio de M4 — no distingue grupos (11:20, 17-12)
+
+Criterio en `informes/PLAN_VIGENTE.md` (D1), fijado antes de calcular. Código: `scripts/p19_zstar_sitio.py`. Tabla: `results/tables/p19_zstar_sitio.csv`. Registro: `sims/paquete2/p19_zstar.log`. Sin auditar.
+
+Observado:
+- z* medido: en el recorte del sitio el 92 % de los píxeles cruza el mínimo; σ por ruido 0,012 Å (no incluye deriva).
+- rms entre z* medido y simulado (forma, sin desfase), punta del método: casi todos los grupos entre 0,24 y 0,29 Å. Mejor NH2 (0,241, cara «arriba») y COOH (0,246, «abajo»); el segundo, a 0,001 y 0,003 Å.
+- Cambio de la rms del mejor grupo entre variantes molestas (punta 0,25 N/m, −0,1 e, otro confórmero): 0,11 Å, unas 30–100 veces la ventaja.
+- Solo se separan los extremos: C2H5 en «abajo» (0,66) y OCH3 en «arriba» (0,52).
+
+Interpretación:
+- **No se asigna** (criterio D1). El desajuste entre z* medido y simulado (~0,25 Å) es veinte veces el ruido y casi igual para todos los grupos: lo domina lo que el modelo no reproduce (atracción, deriva, geometría), no el grupo. El z* confirma, con otra observable, el límite de B1: solo los grupos voluminosos o que salen del plano se distinguen.
+
+## E1: el método del sitio en M1 (molécula 13) — colocación poco fiable, sin conclusión (11:50, 17-12)
+
+Criterio en `informes/PLAN_VIGENTE.md` (E1), fijado antes de correr. Sitio: tercer comodín del SMILES extraído (R sobre anillo aromático); los otros dos R en H (elección mía, anotada en la cola). Código: `p2_variantes_sitio.py` y `p4_aplicacion_sitio.py` con `--bloque _M1`; bloques `variantes_M1` y `aplicacion_M1` de `configs/simulacion.yaml`. Tablas: `results/tables/e1_*`. Registros: `sims/paquete5/*.log`. Sin auditar (mismo código que N5 v2, revisado; solo cambia el bloque de configuración).
+
+Observado:
+- Registro del esqueleto (R = H) sobre la pila de M1 (19 cortes), A = 1,25 Å: **ZNCC global 0,28 («arriba») y 0,29 («abajo»)**, frente a 0,39–0,41 en M4.
+- Cara «arriba»: el sitio cae fuera de la ventana medida o pegado al borde; no hay puntuación.
+- Cara «abajo»: ZNCC del sitio entre 0,28 (OCH3) y 0,58 (COOH), frente a ~0,9 en M4; COOH 1.º y H 2.º (+0,039 ± 0,270, 9/19 cortes). Las sd entre cortes (0,21–0,49) son del orden de las propias puntuaciones; varios grupos eligen el desfase de altura en el borde de la búsqueda (±0,5 Å).
+
+Interpretación:
+- **Criterio E1: no se asigna, y la colocación se declara poco fiable** (ZNCC global < 0,3 en las dos caras). Con un esqueleto que no encaja bien con la imagen, comparar grupos en un sitio no tiene sentido: la puntuación mide sobre todo el desajuste del resto de la molécula.
+- Causas posibles, sin comprobar: la estructura extraída para la molécula 13 es tentativa en el propio artículo (tres R sin resolver y un aldehído posible); dos de los tres R se pusieron en H; la molécula tiene dos centros sp3 y un enlace biarílico que pueden girar.
+- Lo que sí aporta: el flujo se aplica a otra molécula sin cambiar código y su propio control (la ZNCC global) avisa cuando el resultado no es interpretable.
+
+## A-FDBM v2: modelo de densidad completa — mejora el encaje en H2Pc y TOAT (validación, 12:56, 17-12)
+
+Corrección de la v1 (revisión de código): fuerzas de Pauli = −∇E por diferencias centradas (las de ppafm por FFT oscilaban vóxel a vóxel) y A = 12 pasado explícitamente al barrido. Resto igual. Tabla: `results/tables/p20_validacion_conocidas.csv` (v1 en `sims/paquete6/v1_fuerzas_fft/`).
+
+Observado (ZNCC local, mismo registro restringido para los dos modelos, sin electrostática):
+- **TOAT: FDBM 0,83–0,85 frente a LJ 0,72–0,75 en las 6 combinaciones** (+0,09 a +0,12).
+- **H2Pc: FDBM 0,392–0,396 frente a LJ 0,386–0,393 en las 6** (+0,002 a +0,008).
+- **Criterio (2): cumple** (mejor en la mayoría de combinaciones de las dos moléculas) → el FDBM se aplica a M4 (en curso).
+
+Interpretación:
+- Con la repulsión calculada desde la densidad DFT real, TOAT (con sus tres C=O) se reproduce claramente mejor. En H2Pc la mejora es mínima: su encaje lo limita otra cosa (la ZNCC no pasa de 0,39 con ningún modelo; hay un adsorbato al lado y quizá otra geometría adsorbida).
+- Es la primera vez que un cambio de modelo mejora el encaje con datos medidos de forma clara. Coherente con Lieske (2025, p. 58), que atribuye el contraste que la partícula sonda no reproduce a la densidad completa.
+
+### A-FDBM v2, paso (3): el sitio de M4 con el modelo de densidad completa (14:08, 17-12)
+
+Pauli FDBM (−∇E, A = 12, β = 1,2) + vdW D3 + la electrostática de C2 (potencial DFT, punta dz² con coeficiente −0,1); control: el mismo FDBM sin electrostática. H, NH2, OH y SH, dos caras, rigideces 0,25 y 0,5 N/m. Tablas: `results/tables/p20_fdbm_separacion*.csv`, `p20_fdbm_sitio_M4.csv`. Registro: `sims/paquete6/analizar_m4.log`. Criterios: los de C2.
+
+Observado:
+- (a) Separación en simulación (métrica de C2: contraste normalizado, dispersión = las dos rigideces), mediana: **con FDBM + electrostática todas las parejas superan 2: NH2–OH 2,42, H–OH 2,12, H–NH2 2,13** (con LJ + electrostática, C2: 1,45, 1,27, 1,99). Sin electrostática, el FDBM solo da NH2–OH 1,22, H–OH 1,07.
+- (b) Pila real de M4, A = 1,25 Å, FDBM + electrostática: **H 1.º en las dos caras**; OH a +0,008 ± 0,022 («arriba», 8/11) y +0,021 ± 0,040 («abajo», 9/11); NH2 a +0,012 ± 0,012 («arriba», 10/11) y +0,021 ± 0,048 («abajo»). **No se asigna** (criterio C2-b: OH no se separa).
+- FDBM sin electrostática: OH 1.º en las dos caras, H a +0,006 ± 0,011 y +0,000 ± 0,007.
+- Ajuste global de M4: FDBM sin electrostática 0,383/0,404 (igual que LJ, 0,387/0,406); con el término dz² baja a 0,331/0,347.
+
+Interpretación:
+- **En simulación, con la repulsión de densidad completa y una electrostática realista, los cuatro grupos se vuelven separables** (primera vez que NH2–OH pasa de 2). El límite que medimos en B1/C2 era, en parte, del modelo de repulsión de partícula sonda.
+- **En la pila medida, aun así, no se asigna:** H y OH siguen dentro de la dispersión entre alturas; NH2 queda algo por detrás en una cara. Además, el término electrostático empeora el encaje global, así que su intensidad o su forma (−0,1, dz²) no son las de esta punta; con ese término mal calibrado, el orden en el sitio no es fiable.
+- Lectura defendible: el modelo ya distingue los grupos; los datos no, porque la punta real (rigidez y carga) no está calibrada. Calibrar la punta en una molécula conocida medida con ella es el paso que decide.
+- Revisión de código (14:30): sin errores que cambien cifras (−∇E, A = 12 una vez, recorte de M3, SMILES de la molécula 2 comprobados ejecutando). Matices que acotan lo anterior: «todas las parejas separables» vale solo con el término electrostático (sin él, NH2–OH 1,22 y mínimos por debajo de 1) y frente a una única fuente de dispersión (la rigidez de la punta, no la altura ni A); la mejora del FDBM en H2Pc (+0,003 a +0,008) no tiene estimación de ruido.
+
+## A-FDBM v1 (RETIRADA, ver v2): modelo de densidad completa — empeora el encaje en H2Pc y TOAT (12:10, 17-12)
+
+**Retirada a las 12:45 por la revisión de código:** las fuerzas de Pauli derivadas por FFT oscilaban de signo vóxel a vóxel y A quedó en 1, no en 12. Con fuerzas = −∇E y A = 12, el revisor obtuvo en TOAT/arriba 0,84 frente a 0,75 del LJ (sin comprobar en el resto). Lo de abajo queda como registro; no usar.
+
+Criterio en `informes/PLAN_VIGENTE.md` (A-FDBM), fijado antes de cada paso. Código: `scripts/p20_fdbm.py`. Tablas: `results/tables/p20_validacion_conocidas.csv`. Registros: `sims/paquete6/*.log`. **Revisión de código en curso.**
+
+Cómo: densidades ωB97X-D4/def2-TZVP (Multiwfn) de la muestra y de la punta (CO, O en el origen, C hacia +z), Pauli por solapamiento con A = 12 y β = 1,2 (ppafm 2024, sec. 2.2.4), corte de densidad 100, vdW D3 de ppafm; sin electrostática en la validación, igual que el LJ de referencia. ppafm aplica A dos veces si se deja el valor por defecto: aquí `conv-rho -A 1` y `Apauli 12` en params.ini.
+
+Observado:
+- Paso (1), convención: los máximos de la energía de Pauli a 3 Å quedan a 0,14 Å (mediana; máx. 0,43 Å) de los átomos y sin desplazamiento frente a la repulsión LJ (r = 0,92). Electrones integrados: 209,6 (esperados 208) en la muestra y 15,4 (14) en la punta. Pasa.
+- Paso (2), validación (ZNCC local, mismo registro restringido para los dos modelos): **el FDBM puntúa peor que el LJ en las 12 combinaciones**. TOAT: 0,54–0,70 frente a 0,72–0,75; H2Pc: 0,25–0,35 frente a 0,39. La diferencia es mayor a amplitud pequeña (0,5 Å) y se reduce a 2 Å.
+- **Criterio (2): no cumple → el FDBM no se aplica a M4.** Las simulaciones de M4 con FDBM que ya habían empezado se detuvieron.
+
+Interpretación:
+- Tal como está implementado (parámetros de ppafm ajustados frente a imágenes DFT, molécula en fase gas, sin sustrato), el FDBM no reproduce mejor las imágenes medidas de H2Pc y TOAT que el Lennard-Jones. Por tanto no puede usarse para afinar la distinción N/O en M4.
+- No contradice a Lieske: su contraste N/C es en otra molécula y otro sustrato (heptazina sobre NaCl), y él tampoco lo reprodujo con el modelo de partícula sonda. Lo que muestra es que pasar a densidad completa, sin ajustar A y β ni la geometría adsorbida, no basta.
+- Que la diferencia disminuya con la amplitud sugiere que el FDBM da un contraste más agudo de lo medido; con A y β ajustados a una molécula conocida podría cambiar (no hecho: requeriría fijar el ajuste antes de mirar M4).
+- Pendiente: la revisión de código puede encontrar un error en unidades o en la colocación de la punta que explique parte de la diferencia.
+
+## E2: el método del sitio en M3 (molécula 1) y M7 (molécula 2) (13:40, 17-12)
+
+Criterio en `informes/PLAN_VIGENTE.md` (E2), fijado antes de correr. Estructuras por extracción vectorial del PDF (`configs/estructuras_pdf.yaml`): nº 1 completa (64 átomos pesados, tres R y un COOH; sitio = R del pireno, los otros dos en H); nº 2 con el enlace N–N de la piridazina añadido a mano (la extracción lo pierde bajo las etiquetas «N») y el OH que el artículo dibuja como tentativo como sitio. Pilas: `configs/pilas_extra.yaml` (M3: 23 cortes, recortados a los 17 hasta 3,9 Å porque la simulación cubre ~5,7 Å; M7: 12 cortes). Tablas: `results/tables/e2_*`. Sin auditar (mismo código que N5 v2; solo cambian configuración y el recorte de altura).
+
+Observado:
+- **M3 (nº 1): ZNCC global 0,16 («arriba») y 0,17 («abajo») → colocación poco fiable; no se interpreta el sitio** (criterio E2).
+- **M7 (nº 2): ZNCC global 0,43 («arriba») y 0,36 («abajo»)**, el mejor encaje de esqueleto de las moléculas de Murchison probadas (M4: 0,39–0,41).
+- Sitio de M7, A = 1,25 Å, 12 cortes: en «arriba» (la cara que mejor encaja) gana **H (0,844), con OH a +0,011 ± 0,027 (9/12)** y CN a +0,030 ± 0,056; se separan COOH (+0,12 ± 0,09, 12/12), OCH3 y C2H5. En «abajo» ganan OCH3 y CN (0,804), con C2H5, OH y SH a menos de una sd.
+- **No se asigna** (el mejor grupo cambia con la cara).
+
+Interpretación:
+- El esqueleto de la molécula 2 propuesto en el artículo encaja con la imagen mejor que el de la 4; el de la 1 no encaja (0,16–0,17), como pasó con la 13 (0,28). Para dos de las cuatro moléculas probadas, el primer control del flujo (¿encaja el esqueleto?) ya dice que no tiene sentido mirar los grupos.
+- En el sitio de la molécula 2, el OH que dibuja el artículo es compatible (empata con H en la cara que mejor encaja), pero no se distingue de H: el mismo límite que en M4.
+
 ## Tareas de la segunda tanda no hechas, y qué haría falta
 - **N15, electrostática con el potencial DFT.** No hecha. Dos caminos: (1) potencial en malla con Multiwfn sobre toda la caja de simulación: por el tiempo medido con fenol (29 s para 133 000 puntos y 13 átomos), estimo del orden de una hora por molécula de 50 átomos, sin haberlo medido; (2) cargas ajustadas al potencial DFT (CHELPG) en lugar de las de xTB, mucho más barato. En ambos casos, ppafm espera la energía potencial del electrón (signo contrario al potencial electrostático) y su lector de cubos convierte de hartree a eV; hay que comprobarlo con una carga puntual antes de usarlo. Con cargas de xTB y punta de −0,1 e (N9) el empate H–OH no cambió.
 - **N14, corriente en el sitio.** No hecha. Ahora que se sabe que los mapas están en nA y tienen un fondo de +1,07 pA, tiene más sentido.

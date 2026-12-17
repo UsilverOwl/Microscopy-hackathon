@@ -22,7 +22,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from afmstruct import simulate as sim  # noqa: E402
 
 cfg = yaml.safe_load(open(ROOT / "configs/simulacion.yaml"))
-V = cfg["variantes"]
+BLOQUE = sys.argv[sys.argv.index("--bloque") + 1] if "--bloque" in sys.argv else ""   # E1: p. ej. «_M1»
+V = cfg["variantes" + BLOQUE]
 VAL = yaml.safe_load(open(ROOT / "configs/validacion.yaml"))
 GROUPS, GSMI = VAL["biblioteca_R"], VAL["smiles_R"]
 INDEP = "--independiente" in sys.argv or "--semilla" in sys.argv   # confórmeros independientes del mismo enantiómero
