@@ -31,6 +31,10 @@ result carries its uncertainty, or the reason it cannot be estimated.
 - **Better physics.** Pauli repulsion from the DFT density (ppafm full-density model) fits measured TOAT better
   (ZNCC 0.84 vs 0.74). With DFT electrostatics added, all pairs at the site separate in simulation (NH₂–OH 2.4), but
   on the measured stack H and OH still tie: the real tip is not calibrated.
+- **Machine learning.** A hierarchical classifier (presence, shape, attached atom, group) trained on simulated images
+  and tested on a tip or conformer it never saw does not beat matching the right simulation (exact group, charged tip:
+  0.49 vs 0.83). It ranks the true atom first on measured TOAT and H₂Pc (in effect one image each), but by the rule
+  fixed before running (`configs/ml.yaml`) it gives no probabilities for molecule 4.
 - **Other molecules.** Same workflow, no code changes: the proposed skeleton of molecule 2 fits (0.43) and its
   tentative OH is compatible but not distinguishable from H; molecules 13 and 1 do not fit (< 0.3), so their sites
   are not interpreted.
@@ -39,6 +43,7 @@ result carries its uncertainty, or the reason it cannot be estimated.
 |---|---|
 | ![](figures/fdbm_en.png) | ![](figures/nb02_sitio_M4_en.png) |
 | ![](figures/p14_detectabilidad_en.png) | ![](figures/moleculas_en.png) |
+| ![](figures/ml_en.png) | ![](figures/ml_descriptores_en.png) |
 
 **What would settle it:** a tip calibrated on a known molecule measured the same day, electrostatic contrast (KPFM or
 two-tip maps), the adsorption geometry on the metal, and point spectra on the site itself.
@@ -71,7 +76,7 @@ ORCA 6.1.1 and Multiwfn are installed separately (DFT/QTAIM layer only).
 Order: `p1_construir_pilas.py` (stacks) → `p2_senuelos.py` (decoys) → `p2_variantes_sitio.py`,
 `p3_recuperacion_sintetica.py` (group library, synthetic test) → `p4_aplicacion_sitio.py` (site on the measured
 stack) → `p7`–`p9` (point spectra) → `p10` (PTCDA) → `p11`–`p15` (known molecules, atom descriptors, detectability)
-→ `p17`, `p18` (DFT electrostatics) → `p20_fdbm.py` (full-density model) → `fig_*.py` (figures).
+→ `p17`, `p18` (DFT electrostatics) → `p20_fdbm.py` (full-density model) → `p21_ml_sitio.py` (classifier) → `fig_*.py` (figures).
 Code comments, some identifiers and table column names are in Spanish; figures and deliverables are in English.
 
 ## License
