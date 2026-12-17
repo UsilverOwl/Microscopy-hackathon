@@ -1,9 +1,13 @@
 ---
 title: "Grupos laterales en moléculas desconocidas por HR-NC-AFM: un flujo que mide sus propios límites"
 subtitle: "Reto 1.4 · resumen"
-author: "[DATO FALTANTE: autores y equipo]"
+author: "D. Aragón Giraldo$^{a}$ y Pedro A. Guzmán-Cacua$^{b,*}$"
 date: "17 de diciembre de 2026"
 ---
+
+\footnotesize $^{a}$Grupo de Investigación en Fisicoquímica Aplicada y Computacional, Programa de Química, Facultad de Ciencias Básicas y Tecnologías, Universidad del Quindío, Armenia, Colombia. $^{b}$Grupo de Bioquímica Teórica (GBQT), Escuela de Química, Facultad de Ciencias, Universidad Industrial de Santander, Carrera 27 Calle 9, Bucaramanga, Colombia. $^{*}$Contacto: pedroguzmanchem@gmail.com
+\normalsize
+
 
 ## Problema
 
@@ -13,7 +17,7 @@ Las imágenes de AFM sin contacto con punta CO resuelven el esqueleto de molécu
 
 Dataset HR-AFM de Murchison (Zenodo 18891055): 2042 imágenes de Δf y corriente y 40 curvas puntuales Δf(z). Trabajamos sobre la molécula 4 de la Figura 10 del artículo (pila de 11 alturas), con un sitio piloto: el sustituyente del anillo bencénico terminal. Para validar, PTCDA, H2Pc y TOAT, moléculas conocidas que compartieron los organizadores.
 
-Medimos el ruido (0,20–0,25 Hz por píxel) y la deriva: la molécula se desplazó 2,7 Å en 3,6 h, la mayor fuente de error que identificamos, sin acotar. Percy Zahl (BNL) confirmó la corriente en nA y una amplitud de 50–70 pm; si es de cero a pico (sin confirmar), corresponde a la simulación de 1,25 Å pico a pico.
+Ruido: 0,20–0,25 Hz por píxel; deriva: 2,7 Å en 3,6 h, la mayor fuente de error, sin acotar. Percy Zahl (BNL) confirmó la corriente en nA y una amplitud de 50–70 pm; si es de cero a pico (sin confirmar), corresponde a la simulación de 1,25 Å pico a pico.
 
 ## Flujo
 
@@ -37,7 +41,7 @@ SMILES → geometría (GFN2-xTB, fase gas) → imagen simulada (ppafm 0.4.1, pun
 
 **En buena parte, sí.** Con las simulaciones de los diez grupos comparamos, en el sitio, la diferencia entre dos grupos con lo que cambia la imagen de un mismo grupo al variar la rigidez de la punta y el rotámero, con el contraste normalizado como lo ve la ZNCC. De 45 parejas, 9 se separan (OCH3, COOH, H–CH3), 23 son marginales y 13 no. **NH2 frente a OH no se separa** (0,68, umbral 1); H frente a OH y NH2 queda en la zona marginal. El ruido medido no es lo que limita. Las cargas de xTB que usa ppafm para la punta cargada dan entre un quinto y la mitad del potencial electrostático de ωB97X-D4 a 3 Å del sitio: la electrostática simulada no es fiable.
 
-**En moléculas medidas de estructura conocida** (TOAT y H2Pc sobre Au(111)), cambiamos un átomo del sitio y aplicamos el mismo método: la estructura verdadera queda 1.ª en las 12 combinaciones de cara y amplitud. Descarta con margen C=S y CH2 sp3, pero C=O frente a C=NH y N frente a CH en posición meso quedan dentro de la dispersión entre alturas con la pose principal. Átomo por átomo, Δf sigue a la densidad electrónica DFT a 3 Å (Spearman 0,86 sobre 18 clases de simetría), pero no separa heteroátomos de carbonos. **La imagen con punta neutra ve forma y densidad, no el elemento.** No encontramos datos públicos de pilas Δf(z) de aromáticos con –OH, –NH2 o –CH3 para validar más.
+**En moléculas medidas de estructura conocida** (TOAT y H2Pc sobre Au(111)), cambiamos un átomo del sitio y aplicamos el mismo método: la estructura verdadera queda 1.ª en las 12 combinaciones de cara y amplitud. Descarta con margen C=S y CH2 sp3, pero C=O frente a C=NH y N frente a CH en posición meso quedan dentro de la dispersión entre alturas con la pose principal. Átomo por átomo, Δf sigue a la densidad electrónica DFT a 3 Å (Spearman 0,86 sobre 18 clases de simetría), pero no separa heteroátomos de carbonos. **En estas dos moléculas sobre Au(111), la imagen sigue a la forma y la densidad, no al elemento**; en otros sistemas se ha visto contraste N/C (Lieske 2025, tesis, p. 49) que nuestro simulador, sin electrostática fiable, no reproduciría. No encontramos datos públicos de pilas Δf(z) de aromáticos con –OH, –NH2 o –CH3 para validar más.
 
 ## Límites y qué los resolvería
 

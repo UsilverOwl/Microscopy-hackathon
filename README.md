@@ -59,3 +59,7 @@ Semilla fija en `configs/simulacion.yaml`. Los cálculos largos se lanzaron con 
 ## Licencia
 
 Código bajo licencia MIT (archivo `LICENSE`). Los datos de Murchison (Zenodo 18891055) y de BNL Box no se redistribuyen aquí; consúltense sus fuentes y licencias.
+
+## Autores
+
+D. Aragón Giraldo (Grupo de Investigación en Fisicoquímica Aplicada y Computacional, Universidad del Quindío, Armenia, Colombia) y Pedro A. Guzmán-Cacua (Grupo de Bioquímica Teórica, GBQT, Escuela de Química, Universidad Industrial de Santander, Bucaramanga, Colombia).

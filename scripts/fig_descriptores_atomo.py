@@ -22,7 +22,7 @@ from afmstruct import plots  # noqa: E402
 plots.style()
 c = pd.read_csv(ROOT / "results/tables/p13_clases_simetria.csv")
 a = pd.read_csv(ROOT / "results/tables/p13_separacion_elemento.csv")
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 3.6), gridspec_kw={"width_ratios": [1.1, 1]})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.5), gridspec_kw={"width_ratios": [1.1, 1]})
 col = {"H2Pc": plots.ACCENT, "TOAT": "#d9822b"}
 mk = {"C": "o", "N": "s", "O": "^"}
 for (m, e), g in c.groupby(["molecula", "elem"]):
@@ -45,7 +45,7 @@ for v in order:
     x += 0.6
 ax2.axhline(0.5, color="#333333", lw=0.8, ls="--"); ax2.text(-0.45, 0.52, "chance", fontsize=7, color="#555555", ha="left")
 ax2.set_xticks([0.5, 3.1], [lab[v] for v in order]); ax2.set_ylim(0, 1.05); ax2.set_ylabel("AUC, heteroatom vs carbon")
-ax2.set_title("Element is not in the image", fontsize=9); ax2.grid(axis="x", visible=False)
+ax2.set_title("Element not separated (H2Pc, TOAT)", fontsize=9); ax2.grid(axis="x", visible=False)
 fig.text(0.99, 0.005, "scripts/fig_descriptores_atomo.py · data: H2Pc, TOAT (BNL Box) · ωB97X-D4/def2-TZVP", ha="right", fontsize=6, color="#777777")
 fig.tight_layout()
 fig.savefig(ROOT / "results/figures/p13_descriptores_en.png", dpi=200)

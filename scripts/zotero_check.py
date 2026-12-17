@@ -8,6 +8,7 @@ import pathlib, shutil, sqlite3, sys, tempfile
 COLL = sys.argv[1] if len(sys.argv) > 1 else "Hackathon"
 ZDIR = pathlib.Path.home() / "Zotero"
 ESPERADOS = {  # DOI (minúsculas) -> ¿se subió con PDF?
+    "10.5283/epub.77605": 1,  # tesis de Lieske 2025 (DataCite)
     "10.3847/psj/ae9a8d": 1, "10.1111/maps.13784": 0, "10.1021/acs.energyfuels.9b00165": 1, "10.1021/jacs.5b04056": 0,
     "10.1016/j.cpc.2024.109341": 1, "10.1103/physrevb.90.085421": 1, "10.1126/science.1176210": 0, "10.1126/science.1225621": 0,
     "10.1038/ncomms11560": 1, "10.1021/acsnano.7b08997": 0, "10.1063/1.1667267": 0, "10.1126/sciadv.aay6913": 1,

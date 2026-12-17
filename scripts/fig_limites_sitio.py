@@ -29,7 +29,7 @@ M = np.full((len(G), len(G)), np.nan)
 for r in d.itertuples():
     i, j = G.index(r.A), G.index(r.B)
     M[i, j] = M[j, i] = r.d_min
-fig, ax = plt.subplots(figsize=(5.2, 4.4))
+fig, ax = plt.subplots(figsize=(4.6, 4.0))
 cmap = ListedColormap(["#d9534f", "#f0ad4e", "#5cb85c"]); norm = BoundaryNorm([0, 1, 2, 10], 3)
 im = ax.imshow(M, cmap=cmap, norm=norm)
 for i in range(len(G)):
@@ -48,7 +48,7 @@ t = pd.read_csv(ROOT / "results/tables/p15_sitio_conocidas.csv")
 reg = pd.read_csv(ROOT / "results/tables/p12_registro_conocidas.csv").sort_values("zncc_local", ascending=False)
 LAB = {"S": "C=S", "NH": "C=NH", "CH2_exo": "C=CH₂", "CH2_sp3": "CH₂ (sp³)", "CH": "CH (meso)"}
 TITLE = {"TOAT": "TOAT on Au(111): true C=O vs\nsubstituted carbonyl", "H2Pc": "H₂Pc on Au(111): true meso N vs CH"}
-fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.3), gridspec_kw={"width_ratios": [4, 1.6]})
+fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.1), gridspec_kw={"width_ratios": [4, 1.6]})
 for ax, mol in zip(axs, ["TOAT", "H2Pc"]):
     b = reg[reg.molecula == mol].iloc[0]
     g = t[(t.molecula == mol) & ~t.candidata.str.endswith("verdad")]
@@ -68,8 +68,8 @@ for ax, mol in zip(axs, ["TOAT", "H2Pc"]):
     ax.set_xticks(range(len(cands)), [LAB[c] for c in cands]); ax.set_ylim(-0.06, 0.5)
     ax.set_title(TITLE[mol], fontsize=8.5); ax.grid(axis="x", visible=False)
 axs[0].set_ylabel("ZNCC(true) − ZNCC(candidate) at the site\nmean ± SD over 8 heights")
-fig.text(0.01, 0.005, "bar: primary pose (best global registration); grey: other face/amplitude; number: heights where the truth wins",
+fig.text(0.01, -0.06, "bar: primary pose (best global registration); grey: other face/amplitude; number: heights where the truth wins",
          fontsize=6.5, color="#555555")
-fig.text(0.99, 0.005, "scripts/p15_sitio_conocidas.py", ha="right", fontsize=6, color="#777777")
+fig.text(0.99, -0.06, "scripts/p15_sitio_conocidas.py", ha="right", fontsize=6, color="#777777")
 fig.savefig(ROOT / "results/figures/p15_sitio_conocidas_en.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 print("escritas p14_detectabilidad_en.png, p15_sitio_conocidas_en.png")

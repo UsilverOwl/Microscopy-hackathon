@@ -1041,6 +1041,45 @@ Interpretación:
 - **B1 v1 (15:23)**: el potencial DFT de H, OH y SH se calculó alrededor del O del COOH, no del sitio (se usaba el átomo 0); y la dispersión mezclaba el pliegue del núcleo, que cambiaba al azar entre confórmeros, con el sustituyente. Sus cifras (1 distinguible, 27 marginales, 17 indistinguibles) no valen.
 - **B2 (15:38)**: fuga. Los «confórmeros nuevos» c45 y c46 repiten imágenes de la biblioteca enriquecida (NH2, OCH3 y CN de c46 son idénticos a indep-43, comprobado: máx |dif| 0,03–0,05 Hz), porque xTB cae en 2–3 mínimos por grupo y otra semilla no da otro confórmero. La ganancia de +0,12 sale de esos grupos. **No hay resultado válido de B2.** Para rehacerlo: muestrear muchos más confórmeros, deduplicar y repartir los distintos entre plantillas, calibración y evaluación.
 
+## C1: el sitio de M4 con la punta de Lieske 2025 (0,25 N/m) — sin asignación (19:35)
+
+Motivo: la tesis de Lieske (2025, p. 48) simula con rigidez lateral 0,25 N/m; nuestro P1b ya la prefería. Criterio en `informes/PLAN_VIGENTE.md` (C1), fijado antes de correr. Código: `scripts/p4_aplicacion_sitio.py --punta 0.25 0.0`. Tablas: `results/tables/p4_aplicacion_M4_sitio*_k0.25_q0.0.csv`. Registro: `sims/paquete2/aplicacion_punta_blanda.log`. Sin auditar (mismo código que N9, ya revisado).
+
+Observado (amplitud 1,25 Å, pose con los 11 cortes):
+- Ajuste global algo mejor que con 0,5 N/m: ZNCC 0,4125 frente a 0,4054 (cara «abajo») y 0,3938 frente a 0,3853 («arriba»). No hay estimación de ruido para esa diferencia.
+- Cara «abajo»: mejor NH2 (0,907); a menos de una sd entre cortes quedan H, CH3, OH, CHO, COOH, OCH3 y CN. SH (0,902) y C2H5 (0,708) quedan a más de una sd.
+- Cara «arriba»: mejor OH (0,922); a menos de una sd, H, CH3, C2H5, SH, CHO, OCH3 y CN.
+- Diferencias del mejor con H: +0,012 ± 0,015 (abajo) y +0,006 ± 0,010 (arriba).
+
+Interpretación:
+- **No se asigna grupo** (criterio C1). Con la punta más blanda el orden en cabeza cambia poco respecto de N5 v2 (allí NH2 y OH también encabezaban cada cara) y el empate con H persiste.
+- Como la cara de apoyo no está determinada, ningún grupo queda descartado en las dos a la vez: la lectura prudente sigue siendo la de N5 v2, empate entre H, NH2 y OH, con el resto sin descartar formalmente a esta amplitud.
+- La mejora del ajuste global con 0,25 N/m es pequeña y sin barra de error; no basta para cambiar la punta del método.
+
+## C2: electrostática con el potencial DFT y punta dz² — ayuda poco; NH2–OH sigue marginal (v3, 02:25, 17-12)
+
+Criterio en `informes/PLAN_VIGENTE.md` (C2), fijado antes de calcular. Código: `scripts/p17_elec_dft.py`, `p17_esp_malla.sh`, `p18_elec_dft_analisis.py`. Tablas: `results/tables/p18_*` (v3). Registros: `sims/paquete3/elec_dft/*_v3.log`; versiones anteriores en `v1_sin_resta_nuclear/` y `v2_nucleos_fuera_del_cubo/`.
+
+Cómo se hizo: potencial ωB97X-D4/def2-TZVP de H, NH2, OH y SH (Multiwfn, malla de 0,45 Å en el marco DFT, molécula ± 9 Å); la parte nuclear Z/r se resta antes de interpolar y se suma analítica en la malla de 0,1 Å de ppafm; potencial nulo fuera del cubo; cambio de marco por Kabsch a las simulaciones v3 (RMSD 0,04–0,06 Å); geometría r²SCAN-3c; punta dz² con coeficiente −0,1 (cuadrupolo en la normalización de ppafm, σ = 0,7 Å, como Lieske 2025, p. 48) y, como control, 0 en la misma malla; rigideces 0,25 y 0,5 N/m.
+
+Comprobaciones y correcciones:
+- La vía (malla → XSF → ppafm) reproduce el campo de cargas puntuales de ppafm (r = 0,99). Con cube, ppafm 0.4.1 traspone el campo: se usa XSF en eV.
+- Signo (punta s en los dos lados, DFT frente a xTB): r = 0,37–0,56 a 3 Å y 0,67–0,87 a 4–5 Å en los 8 casos; pasa. El campo DFT es 2–4 veces el de cargas puntuales a 3 Å y 1,3–2 veces a 4–5 Å.
+- Revisión de código: v1 interpolaba linealmente la singularidad nuclear (error ~15 % de Fz a 3 Å, distinto según Z) → v2 la resta; v2 dejaba núcleos desnudos fuera del cubo y su propia prueba de signo la paró → v3. Frente a v1, el campo de v3 cambia un 11 % a 3 Å y las conclusiones no cambian.
+
+Observado (v3):
+- (a) Separación en simulación (contraste normalizado; dispersión molesta = las dos rigideces), mediana [mín–máx]:
+  - **NH2–OH: 1,45 [0,69–2,28] con el término dz² frente a 1,02 [0,58–1,67] sin él → marginal** (umbral 2).
+  - H–NH2 1,99 frente a 1,68; H–OH 1,27 frente a 1,13; con SH la separación baja (H–SH 2,08 frente a 2,41).
+- (b) Pila real de M4, A = 1,25 Å, con el término dz²: **OH 1.º en las dos caras**. Sobre H: +0,006 ± 0,013 («arriba», 5/11 cortes) y +0,005 ± 0,007 («abajo», 10/11). Sobre NH2: +0,020 ± 0,020 (11/11) y +0,003 ± 0,006 (8/11). **No se asigna.**
+- Ajuste global: 0,378 frente a 0,387 («arriba») y 0,399 frente a 0,406 («abajo»): algo peor con el término dz².
+
+Interpretación:
+- La electrostática DFT aumenta la separación NH2–OH (de 1,0 a 1,45) sin llevarla a la zona distinguible: aun con un modelo de punta como el de Lieske, NH2 y OH no se separan más allá de lo que mueve la rigidez de la punta.
+- En la pila real OH encabeza en las dos caras solo con este término (sin él cada cara tenía otro líder), pero su ventaja sobre H está dentro de la dispersión entre cortes y el ajuste global empeora. **Bajo este modelo OH es el candidato más compatible, sin descartar H.** No es una asignación.
+- Que el ajuste global empeore sugiere que el coeficiente −0,1 o la forma dz² no son los adecuados para esta punta; no se ajustaron.
+- Cautelas: 4 grupos (los que tienen DFT); un confórmero por grupo; sin sustrato; la dispersión molesta solo incluye la rigidez (no es la misma métrica que B1 v3, que incluía confórmeros); las pruebas de signo de la v1 hechas a mano no tienen script (la de v3 sí, en `p18`).
+
 ## Tareas de la segunda tanda no hechas, y qué haría falta
 - **N15, electrostática con el potencial DFT.** No hecha. Dos caminos: (1) potencial en malla con Multiwfn sobre toda la caja de simulación: por el tiempo medido con fenol (29 s para 133 000 puntos y 13 átomos), estimo del orden de una hora por molécula de 50 átomos, sin haberlo medido; (2) cargas ajustadas al potencial DFT (CHELPG) en lugar de las de xTB, mucho más barato. En ambos casos, ppafm espera la energía potencial del electrón (signo contrario al potencial electrostático) y su lector de cubos convierte de hartree a eV; hay que comprobarlo con una carga puntual antes de usarlo. Con cargas de xTB y punta de −0,1 e (N9) el empate H–OH no cambió.
 - **N14, corriente en el sitio.** No hecha. Ahora que se sabe que los mapas están en nA y tienen un fondo de +1,07 pA, tiene más sentido.

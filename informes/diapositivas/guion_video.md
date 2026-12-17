@@ -14,7 +14,7 @@ Unas 280 palabras en inglés (~140 palabras por minuto). Entre corchetes, la dia
 
 [5] For the side group on molecule 4, the answer is a tie: hydrogen, amino and hydroxyl score the same, and bulkier groups score slightly lower.
 
-[6] On molecules of known structure, the method ranks PTCDA among the top three of twenty-four candidates. Atom by atom, the image follows the electron density from our DFT calculations, but it cannot tell nitrogen or oxygen from carbon.
+[6] On molecules of known structure, the method ranks PTCDA among the top three of twenty-four candidates. Atom by atom, the image follows the electron density from our DFT calculations, but in these two molecules it does not tell nitrogen or oxygen from carbon.
 
 [7] What would settle it: adding the tip's van der Waals attraction, templates with several conformers, and point spectra right on the site. Everything is reproducible in our repository.
 
@@ -30,6 +30,6 @@ Unas 280 palabras en inglés (~140 palabras por minuto). Entre corchetes, la dia
 
 [5] Para el grupo lateral de la molécula 4, la respuesta es un empate: hidrógeno, amino e hidroxilo puntúan igual, y los grupos más voluminosos algo peor.
 
-[6] En moléculas de estructura conocida, el método pone a PTCDA entre las tres primeras de veinticuatro candidatas. Átomo por átomo, la imagen sigue a la densidad electrónica del cálculo DFT, pero no distingue nitrógeno u oxígeno de carbono.
+[6] En moléculas de estructura conocida, el método pone a PTCDA entre las tres primeras de veinticuatro candidatas. Átomo por átomo, la imagen sigue a la densidad electrónica del cálculo DFT, pero en estas dos moléculas no distingue nitrógeno u oxígeno de carbono.
 
 [7] Lo que lo resolvería: añadir la atracción de van der Waals de la punta, plantillas con varios confórmeros y curvas puntuales sobre el propio sitio. Todo es reproducible en nuestro repositorio.

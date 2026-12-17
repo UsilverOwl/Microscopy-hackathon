@@ -1,7 +1,8 @@
 ---
 title: "From HR-AFM images to side groups"
 subtitle: "A workflow that measures its own limits · Challenge 1.4"
-author: "[MISSING: team]"
+author: "D. Aragón Giraldo$^{a}$ · Pedro A. Guzmán-Cacua$^{b}$"
+institute: "$^{a}$Universidad del Quindío, Armenia, Colombia · $^{b}$GBQT, Universidad Industrial de Santander, Bucaramanga, Colombia · pedroguzmanchem@gmail.com"
 date: "17 December 2026"
 aspectratio: 169
 fontsize: 10pt
@@ -119,7 +120,7 @@ sansfont: "DejaVu Sans"
 - **Atom type (H$_2$Pc, TOAT):** image Δf does **not** separate N/O from C (AUC 0.41–0.47); connectivity does.
 - Δf **does** track the DFT electron density 3 Å above each atom ($\rho_s$ = 0.86, 18 symmetry classes).
 
-**→ the image sees density, not element.**
+**→ here the image follows density, not element** (H$_2$Pc, TOAT on Au(111), neutral-tip simulation; N/C contrast has been reported elsewhere, Lieske 2025).
 :::
 ::::
 
@@ -191,3 +192,4 @@ sansfont: "DejaVu Sans"
 - Najibi & Goerigk (2020) *J. Comput. Chem.* 41, 2562. doi:10.1002/jcc.26411
 - Weigend & Ahlrichs (2005) *Phys. Chem. Chem. Phys.* 7, 3297. doi:10.1039/b508541a
 - Hirshfeld (1977) *Theor. Chim. Acta* 44, 129. doi:10.1007/BF00549096
+- Lieske (2025) PhD thesis, Univ. Regensburg. doi:10.5283/epub.77605

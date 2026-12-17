@@ -40,7 +40,7 @@ def main():
     d = pd.read_csv(ROOT / "results/tables/p4_aplicacion_M4_sitio_dif_vs_H.csv")
     d = d[d.amplitud_A == AMP]
     for lang, t in TXT.items():
-        fig, axs = plt.subplots(1, 2, figsize=(9.5, 3.4), sharey=True)
+        fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.3), sharey=True)
         for ax, face in zip(axs, ["abajo", "arriba"]):
             v = d[d.cara == face].set_index("grupo").reindex(groups)
             x = range(len(groups))

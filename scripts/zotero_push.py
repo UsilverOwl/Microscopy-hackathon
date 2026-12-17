@@ -24,6 +24,7 @@ REFS = [  # (clave, doi o arXiv, pdf local o None)
  ("arxiv2509", "arXiv:2509.02240", "styletransfer_arxiv2509.02240.pdf"),
  ("jarvi2021", "10.1002/adfm.202010853", "jarvi2021_adfm.pdf"),
  ("guo2017", "arXiv:1706.04599", "guo2017_calibration_arxiv.pdf"),
+ ("lieske2025", "datacite:10.5283/epub.77605", "lieske2025_tesis_regensburg.pdf"),
 ]
 TYPES = {"journal-article": "journalArticle", "proceedings-article": "conferencePaper", "posted-content": "preprint"}
 def crossref(doi):
@@ -43,13 +44,23 @@ def arxiv(aid):
             "creators": [{"firstName": " ".join(n.split()[:-1]), "lastName": n.split()[-1], "creatorType": "author"} for n in names],
             "date": re.search(r"<published>(\d{4}-\d\d-\d\d)", e).group(1), "url": f"https://arxiv.org/abs/{aid}",
             "DOI": f"10.48550/arXiv.{aid}"}
+def datacite(doi):
+    """DOI registrados en DataCite (tesis y repositorios institucionales), que Crossref no conoce."""
+    a = json.load(urllib.request.urlopen(f"https://api.datacite.org/dois/{doi}"))["data"]["attributes"]
+    names = [c["name"] for c in a["creators"]]
+    return {"itemType": "thesis", "title": a["titles"][0]["title"], "thesisType": "Dissertation (Dr. rer. nat.)",
+            "university": a.get("publisher", ""), "date": str(a["publicationYear"]),
+            "creators": [{"lastName": n.split(",")[0].strip(), "firstName": n.split(",")[1].strip() if "," in n else "", "creatorType": "author"} for n in names],
+            "DOI": doi, "url": f"https://doi.org/{doi}"}
+
+
 def post(ep, body, headers=None, raw=False):
     h = {"Content-Type": "application/json", "X-Zotero-Connector-API-Version": "3"}; h.update(headers or {})
     r = urllib.request.urlopen(urllib.request.Request(Z + ep, data=body if raw else json.dumps(body).encode(), headers=h, method="POST"), timeout=120)
     return r.status, r.read()
 for key, ident, pdf in REFS:
     if ONLY and key != ONLY: continue
-    it = arxiv(ident.split(":")[1]) if ident.startswith("arXiv:") else crossref(ident)
+    it = arxiv(ident.split(":")[1]) if ident.startswith("arXiv:") else datacite(ident.split(":", 1)[1]) if ident.startswith("datacite:") else crossref(ident)
     it["id"] = uuid.uuid4().hex[:8]; it["tags"] = [{"tag": "reto-1.4-AFM"}]
     it["extra"] = "Importado por el proyecto reto-1-4-afm (hackathon)."
     sid = uuid.uuid4().hex
