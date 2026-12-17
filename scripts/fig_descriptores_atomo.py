@@ -43,7 +43,7 @@ for v in order:
         ax2.text(x, 0.03, f"test:\n{r.prueba}", ha="center", fontsize=7, color="white")
         x += 1
     x += 0.6
-ax2.axhline(0.5, color="#333333", lw=0.8, ls="--"); ax2.text(-0.45, 0.52, "chance", fontsize=9, color="#555555", ha="left")
+ax2.axhline(0.5, color="#333333", lw=0.8, ls="--"); ax2.text(1.8, 0.52, "chance", fontsize=9, color="#555555", ha="center")
 ax2.set_xticks([0.5, 3.1], [lab[v] for v in order]); ax2.set_ylim(0, 1.05); ax2.set_ylabel("AUC, heteroatom vs carbon")
 ax2.set_title("Heteroatom vs carbon", fontsize=11); ax2.grid(axis="x", visible=False)
 fig.text(0.99, -0.03, "data: H2Pc, TOAT (BNL Box) · ωB97X-D4/def2-TZVP", ha="right", fontsize=6, color="#777777")

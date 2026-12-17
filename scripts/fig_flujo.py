@@ -1,42 +1,79 @@
-"""Diagrama del flujo de trabajo para las diapositivas (inglés). Uso: python scripts/fig_flujo.py
-Salida: results/figures/flujo_en.png. Solo texto y flechas; describe lo implementado en scripts/ y configs/."""
+"""Diagrama del flujo de trabajo para las diapositivas (inglés), versión de presentación.
+
+Uso: python scripts/fig_flujo.py → results/figures/flujo_en.png
+Cinco pasos numerados en una fila y dos capas debajo (estructura electrónica y validación). Cada texto se mide con el
+renderizador y se reduce si no cabe en su caja.
+"""
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).parents[1]
-ACC, GRAY, LIGHT, WARN = "#257de0", "#666666", "#eef5fd", "#fef1ea"   # paleta de diapositiva (afmstruct.plots)
+sys.path.insert(0, str(ROOT / "src"))
+from afmstruct import plots  # noqa: E402
+
+BLUE, AQUA, ORANGE = plots.S_BLUE, plots.S_AQUA, plots.S_ORANGE
+INK, INK2 = plots.S_TEXT, plots.S_TEXT2
 
 
-def box(ax, x, y, w, h, title, body, fc=LIGHT, ec=ACC):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.03", fc=fc, ec=ec, lw=1.6))
-    ax.text(x + w / 2, y + h - 0.07, title, ha="center", va="top", fontsize=11, weight="bold", color="#1f2328")
-    ax.text(x + w / 2, y + h - 0.20, body, ha="center", va="top", fontsize=8.3, color=GRAY, linespacing=1.3)
+def fit_text(ax, fig, x, y, s, w_max, h_max, size, **kw):
+    """Escribe el texto y reduce el tamaño hasta que quepa en w_max × h_max (unidades de datos)."""
+    t = ax.text(x, y, s, fontsize=size, **kw)
+    r = fig.canvas.get_renderer()
+    while size > 6:
+        bb = t.get_window_extent(r).transformed(ax.transData.inverted())
+        if bb.width <= w_max and bb.height <= h_max:
+            break
+        size -= 0.5; t.set_fontsize(size)
+    return t
 
 
-def arrow(ax, a, b):
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=18, lw=1.6, color=GRAY))
+def box(ax, fig, x, y, w, h, title, body, color, num=None):
+    hb = 0.27
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.05", fc="white", ec=color, lw=2.2, zorder=2))
+    ax.add_patch(FancyBboxPatch((x, y + h - hb), w, hb, boxstyle="round,pad=0,rounding_size=0.05", fc=color, ec=color, lw=2.2, zorder=3))
+    ax.add_patch(plt.Rectangle((x, y + h - hb), w, hb / 2, fc=color, ec=color, lw=0, zorder=3))
+    fit_text(ax, fig, x + w / 2, y + h - hb / 2, title, w - 0.12, hb - 0.04, 13, ha="center", va="center", color="white",
+             weight="bold", zorder=4)
+    fit_text(ax, fig, x + w / 2, y + (h - hb) / 2, body, w - 0.14, h - hb - 0.1, 10.5, ha="center", va="center", color=INK,
+             linespacing=1.45, zorder=4)
+    if num is not None:
+        ax.add_patch(Circle((x + 0.01, y + h + 0.01), 0.1, fc="white", ec=color, lw=2, zorder=5))
+        ax.text(x + 0.01, y + h + 0.01, str(num), ha="center", va="center", fontsize=10, weight="bold", color=color, zorder=6)
 
 
-fig, ax = plt.subplots(figsize=(11.5, 4.1))
-ax.set_xlim(0, 5.6); ax.set_ylim(0.05, 1.82); ax.axis("off")
-W, H, Y = 0.95, 0.62, 1.15
-xs = [0.05, 1.17, 2.29, 3.41, 4.53]
-items = [("Candidates", "SMILES of the skeleton\n+ 10 R groups at a site\n(H, CH$_3$, NH$_2$, OH, SH, …)"),
-         ("Geometry", "GFN2-xTB (all)\nr$^2$SCAN-3c (DFT subset)\ngas phase"),
-         ("Simulated AFM", "ppafm, CO probe\nk$_{lat}$ 0.25–0.5 N/m\n3 amplitudes, 2 faces"),
-         ("Registration", "rotation, mirror,\nshift, height —\nsame for every candidate"),
-         ("Score", "ZNCC per height\nat the site; differences\nvs R = H with SD")]
-for x, (t, b) in zip(xs, items):
-    box(ax, x, Y, W, H, t, b)
-for x0, x1 in zip(xs[:-1], xs[1:]):
-    arrow(ax, (x0 + W + 0.01, Y + H / 2), (x1 - 0.01, Y + H / 2))
-box(ax, 1.17, 0.2, 2.07, 0.55, "Electronic-structure layer", "ωB97X-D4/def2-TZVP · QTAIM (Multiwfn): bond and ring CPs,\n∇$^2$ρ · DFT electrostatic potential → ppafm (dz$^2$ tip)",
-    fc="#e6f8f4", ec="#00b894")
-box(ax, 3.41, 0.2, 2.07, 0.55, "Validation before use", "simulation vs simulation · known molecules\n(PTCDA, H$_2$Pc, TOAT) · Δf(z) point spectra ·\ncriteria fixed before running",
-    fc=WARN, ec="#f47230")
-arrow(ax, (2.2, 0.76), (2.75, Y - 0.01))
-arrow(ax, (4.45, 0.76), (4.95, Y - 0.01))
-fig.savefig(ROOT / "results/figures/flujo_en.png", dpi=220, bbox_inches="tight")
-print("escrita flujo_en.png")
+def arrow(ax, a, b, color):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=16, lw=1.8, color=color, shrinkA=0, shrinkB=0, zorder=1))
+
+
+def main():
+    plots.slide_style(11)
+    plt.rcParams["figure.constrained_layout.use"] = False
+    fig = plt.figure(figsize=(13, 5.0))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.5); ax.set_ylim(0, 2.5); ax.axis("off")
+    W, H, Y, G = 1.08, 1.0, 1.38, 0.22
+    xs = [0.12 + i * (W + G) for i in range(5)]
+    steps = [("Candidates", "skeleton from the article\n+ 10 groups at one site\n(H, CH$_3$, NH$_2$, OH, SH, …)"),
+             ("Geometry", "GFN2-xTB for all\nr$^2$SCAN-3c for the\nDFT subset (gas phase)"),
+             ("Simulated AFM", "ppafm, CO probe\nk 0.25–0.5 N/m\n3 amplitudes, 2 faces"),
+             ("Registration", "rotation, mirror,\nshift and height,\nsame for all candidates"),
+             ("Score", "ZNCC per height\nat the site, difference\nto R = H ± SD")]
+    for i, (x, (t, b)) in enumerate(zip(xs, steps)):
+        box(ax, fig, x, Y, W, H, t, b, BLUE, num=i + 1)
+        if i < 4:
+            arrow(ax, (x + W + 0.02, Y + (H - 0.27) / 2), (xs[i + 1] - 0.02, Y + (H - 0.27) / 2), BLUE)
+    LW, LH, LY = 2.38, 0.92, 0.12
+    box(ax, fig, xs[1], LY, LW, LH, "Electronic-structure layer",
+        "ωB97X-D4/def2-TZVP density and potential\nQTAIM graphs and ∇$^2$ρ (Multiwfn)\nfull-density Pauli + DFT electrostatics in ppafm", AQUA)
+    box(ax, fig, xs[3], LY, LW, LH, "Validation before use",
+        "simulation vs simulation\nknown molecules (PTCDA, H$_2$Pc, TOAT), Δf(z) spectra\ncriteria written before every run", ORANGE)
+    arrow(ax, (xs[1] + LW / 2, LY + LH + 0.02), (xs[2] + W / 2, Y - 0.03), AQUA)
+    arrow(ax, (xs[3] + LW / 2, LY + LH + 0.02), (xs[4] + W / 2, Y - 0.03), ORANGE)
+    fig.savefig(ROOT / "results/figures/flujo_en.png", dpi=220, bbox_inches="tight", pad_inches=0.06)
+    print("escrita flujo_en.png")
+
+
+if __name__ == "__main__":
+    main()
