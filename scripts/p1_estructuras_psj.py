@@ -1,7 +1,7 @@
 """Transcription of the structures proposed in Fig. 10 of the reference article (molecules 4, 6 and 13) to SMILES.
 
-MANUAL TRANSCRIPTION from the figure (Frye-Jones et al. 2026, p. 15), not independently verified; see
-`p1_extraer_estructuras_pdf.py` for the automatic extraction from the PDF vector graphics. The polycyclic cores of 4 and 6 are built from an explicit bond
+MANUAL TRANSCRIPTION from the figure (Frye-Jones et al. 2026, p. 15), checked by the authors against the figure;
+`p1_extraer_estructuras_pdf.py` gives an automatic extraction from the PDF vector graphics. The polycyclic cores of 4 and 6 are built from an explicit bond
 list read vertex by vertex, so as not to depend on a hand-typed SMILES. The article's R groups are wildcard atoms [*].
 
 Usage: python scripts/p1_estructuras_psj.py
@@ -60,7 +60,7 @@ M13 = Chem.MolFromSmiles("[*]c1ccc2c(c1)c(C[*])cc1ccc(cc12)-c1cccc(c1)-c1cc2C([*
 
 MOLS = {"4": ("M4", M4, "COOH y 2 R (quizá -CH3 y -NH2)"), "6": ("M5", M6, "sin R pendientes"),
         "13": ("M1", M13, "posible aldehído y 3 R")}
-out = {"aviso": "Transcripción manual desde la Fig. 10 del PSJ; PENDIENTE DE VERIFICAR POR PETER. [*] = grupo R del artículo.",
+out = {"aviso": "Transcripción manual desde la Fig. 10 del PSJ; verificada por los autores contra la figura (17-12-2026). [*] = grupo R del artículo.",
        "moleculas": {}}
 drawn, legends = [], []
 for num, (folder, mol, nota) in MOLS.items():
