@@ -13,6 +13,9 @@ result carries its uncertainty, or the reason it cannot be estimated.
 | [`deliverables/slides.pdf`](deliverables/slides.pdf) | Presentation (11 main slides, backup and references) |
 | [`deliverables/summary_2pages.pdf`](deliverables/summary_2pages.pdf) | Two-page summary |
 | [`figures/`](figures/) | Every figure in the slides, each produced by a script in `scripts/` |
+| [`notebooks/03_machine_learning.ipynb`](notebooks/03_machine_learning.ipynb) | Machine learning, step by step: design, out-of-domain validation, calibration, known molecules, the four pre-set criteria and the descriptor head |
+| [`notebooks/02_method_and_results_molecule4.ipynb`](notebooks/02_method_and_results_molecule4.ipynb) | Template-matching method, synthetic test, the site of molecule 4, point spectra, PTCDA |
+| [`notebooks/01_stacks_and_height_map.ipynb`](notebooks/01_stacks_and_height_map.ipynb) | The measured Δf stacks, their noise and drift, and a simulator-free height map |
 
 ## Main results
 
@@ -71,6 +74,7 @@ ORCA 6.1.1 and Multiwfn are installed separately (DFT/QTAIM layer only).
 | `configs/` | All parameters (YAML); seeds are fixed in `configs/simulacion.yaml` |
 | `scripts/` | One script per step; the header of each says what it does and what it writes |
 | `results/tables/` | Tables behind every number and figure |
+| `notebooks/` | Executed notebooks (read tables and figures; they do not recompute). Built by `scripts/construir_cuadernos_en.py` |
 | `tests/` | Unit tests |
 
 Order: `p1_construir_pilas.py` (stacks) → `p2_senuelos.py` (decoys) → `p2_variantes_sitio.py`,

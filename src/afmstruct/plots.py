@@ -54,16 +54,16 @@ def quality(stack, drift=None):
     n = 3 if drift is not None and len(drift) else 2
     fig, axs = plt.subplots(1, n, figsize=(3.4 * n, 2.6))
     axs[0].plot(stack.z_A, stack.noise_Hz, "o-", color=ACCENT)
-    axs[0].set(xlabel="Z del piezo (Å)", ylabel="ruido por píxel (Hz)", ylim=(0, None))
+    axs[0].set(xlabel="piezo Z (Å)", ylabel="noise per pixel (Hz)", ylim=(0, None))
     axs[1].plot(stack.z_A, stack.offset_Hz, "o-", color=ACCENT)
-    axs[1].set(xlabel="Z del piezo (Å)", ylabel="Δf del sustrato, mediana del borde (Hz)")
+    axs[1].set(xlabel="piezo Z (Å)", ylabel="substrate Δf, edge median (Hz)")
     if n == 3:
         drift = drift[drift.fiable]
         axs[2].plot(drift.dt_h, drift.deriva_A, "o", color=ACCENT)
         for r in drift.itertuples():
             axs[2].annotate(f"#{r.scan_a}→#{r.scan_b}", (r.dt_h, r.deriva_A), textcoords="offset points",
                             xytext=(5, 4), fontsize=7, color=MUTED)
-        axs[2].set(xlabel="tiempo entre barridos (h)", ylabel="desplazamiento lateral (Å)", xlim=(0, None), ylim=(0, None))
+        axs[2].set(xlabel="time between scans (h)", ylabel="lateral shift (Å)", xlim=(0, None), ylim=(0, None))
     return fig
 
 
@@ -72,15 +72,15 @@ def zmin_figure(stack, zm: dict):
     aspect = stack.shape[1] / stack.shape[2]
     fig, axs = plt.subplots(1, 4, figsize=(11.5, 2.9 * aspect + 0.9))
     lo, hi = np.percentile(stack.df_Hz[0], (1, 99))
-    _image(axs[0], stack.df_Hz[0], GRAY, lo, hi); axs[0].set_title(f"Δf, corte más cercano (Z = {stack.z_A[0]:.2f} Å)")
+    _image(axs[0], stack.df_Hz[0], GRAY, lo, hi); axs[0].set_title(f"Δf, closest slice (Z = {stack.z_A[0]:.2f} Å)")
     scalebar(axs[0], stack.dx_A)
     on = zm["molecula"] & zm["valid"]
     z = np.where(on, zm["z_star_A"] - zm["z_star_A"][on].min(), np.nan)
     zm = dict(zm, sigma_z_A=np.where(on, zm["sigma_z_A"], np.nan),
               z_star_registrada_A=np.where(on, zm["z_star_registrada_A"], np.nan))
-    panels = [(z, "z* relativa (Å)", np.nanpercentile(z, 99)),
-              (zm["sigma_z_A"], "incertidumbre estadística (Å)", np.nanpercentile(zm["sigma_z_A"], 99)),
-              (np.abs(zm["z_star_A"] - zm["z_star_registrada_A"]), "cambio de z* al registrar (Å)", None)]
+    panels = [(z, "relative z* (Å)", np.nanpercentile(z, 99)),
+              (zm["sigma_z_A"], "statistical uncertainty (Å)", np.nanpercentile(zm["sigma_z_A"], 99)),
+              (np.abs(zm["z_star_A"] - zm["z_star_registrada_A"]), "change in z* on registration (Å)", None)]
     for ax, (img, title, vmax) in zip(axs[1:], panels):
         vmax = vmax if vmax is not None else np.nanpercentile(img, 99)
         im = _image(ax, np.ma.masked_invalid(img), SEQ, 0, vmax)
