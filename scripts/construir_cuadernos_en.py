@@ -47,7 +47,7 @@ NB01 = [
     md('''
 # Δf(x, y, z) stacks and height map
 
-**Challenge 1.4 · data and first simulator-free descriptor**
+**TipAware · Challenge 1.4 · data and first simulator-free descriptor**
 
 This notebook shows the organised data of the three working molecules and a first physical descriptor that needs no
 simulator: the height at which Δf(z) reaches its minimum at each pixel.
@@ -157,7 +157,7 @@ NB02 = [
     md('''
 # Molecule 4: method, validation and result at the site
 
-**Challenge 1.4 · simulation checks, synthetic test, the site on the measured stack, Δf(z) point spectra, PTCDA**
+**TipAware · Challenge 1.4 · simulation checks, synthetic test, the site on the measured stack, Δf(z) point spectra, PTCDA**
 
 This notebook does not compute: it reads the tables and figures in `results/` written by scripts `p2_*` to `p10_*`
 with `configs/simulacion.yaml` and `configs/validacion.yaml`.
@@ -392,7 +392,7 @@ NB03 = [
     md('''
 # Machine learning at the site of molecule 4
 
-**Challenge 1.4 · can a classifier trained on simulations recognise the side group, and does it beat template matching
+**TipAware · Challenge 1.4 · can a classifier trained on simulations recognise the side group, and does it beat template matching
 when the tip changes?**
 
 Code: `scripts/p21_ml_sitio.py` · parameters and acceptance criteria: `configs/ml.yaml` (criteria fixed before running;

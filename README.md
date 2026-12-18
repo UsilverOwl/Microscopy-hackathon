@@ -1,4 +1,4 @@
-# Side groups on unknown molecules from HR-NC-AFM: a workflow that measures its own limits
+# TipAware: side groups of meteoritic molecules from HR-AFM, with honest uncertainty
 
 **Challenge 1.4** (Eric Altman, Yale; Percy Zahl, BNL) · Pedro A. Guzmán-Cacua and D. Aragón Giraldo · contact: pedroguzmanchem@gmail.com
 
