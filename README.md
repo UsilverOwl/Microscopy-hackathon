@@ -72,8 +72,8 @@ ORCA 6.1.1 and Multiwfn are installed separately (DFT/QTAIM layer only).
 |---|---|
 | `src/afmstruct/` | Package: GXSM readers, Δf(x, y, z) stacks, simulation, registration and scoring, DFT cubes, plotting |
 | `configs/` | All parameters (YAML); seeds are fixed in `configs/simulacion.yaml` |
-| `scripts/` | One script per step; the header of each says what it does and what it writes |
-| `results/tables/` | Tables behind every number and figure |
+| [`scripts/`](scripts/README.md) | One script per step, indexed by pipeline stage in `scripts/README.md`; the header of each says what it reads and writes |
+| [`results/tables/`](results/tables/README.md) | Tables behind every number and figure; naming and versions in `results/tables/README.md` |
 | `notebooks/` | Executed notebooks (read tables and figures; they do not recompute). Built by `scripts/construir_cuadernos_en.py` |
 | `tests/` | Unit tests |
 
