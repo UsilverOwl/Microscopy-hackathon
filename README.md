@@ -1,6 +1,6 @@
 # Side groups on unknown molecules from HR-NC-AFM: a workflow that measures its own limits
 
-**Challenge 1.4** (Eric Altman, Yale; Percy Zahl, BNL) · D. Aragón Giraldo and Pedro A. Guzmán-Cacua · contact: pedroguzmanchem@gmail.com
+**Challenge 1.4** (Eric Altman, Yale; Percy Zahl, BNL) · Pedro A. Guzmán-Cacua and D. Aragón Giraldo · contact: pedroguzmanchem@gmail.com
 
 We test candidate chemical structures against constant-height Δf stacks and Δf(z) point spectra of molecules from the
 Murchison meteorite (CO-tip non-contact AFM). The focus is on side groups slightly out of the aromatic plane. Every
