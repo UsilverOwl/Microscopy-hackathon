@@ -1,21 +1,21 @@
-"""C2: simulación con el potencial electrostático DFT y punta dz² (como Lieske 2025, p. 48) para H, NH2, OH y SH.
+"""Simulation with the DFT electrostatic potential and a dz² tip (as in Lieske 2025, p. 48) for H, NH2, OH and SH.
 
-Uso:
-  python -u scripts/p17_elec_dft.py malla       # caja de la malla en el marco DFT (bohr) para Multiwfn
-  scripts/p17_esp_malla.sh H NH2 OH SH          # Multiwfn: ESP en esa malla (modo 5, con LIBRETA)
-  (El modo de lista de puntos de Multiwfn no usa LIBRETA: 5,5 puntos/s con 2 hilos, ~10 h por grupo; se abandonó.)
-Nota: con `--tip dz2`, ppafm usa un cuadrupolo puro (σ = 0,7 Å por defecto): el «−0,1» de `-q` es su coeficiente en la
-normalización de ppafm, no una carga (revisión de C2).
-  python -u scripts/p17_elec_dft.py simular     # ppafm con el potencial DFT (punta dz²) y sin él, misma malla
-Criterio en informes/PLAN_VIGENTE.md (C2). Salidas en sims/paquete3/elec_dft/<g>/<cara>/df_k<k>_q<q>_A<a>.npz,
-en el mismo marco y caja que las simulaciones v3 (sims/paquete2/variantes_v3).
+Usage:
+  python -u scripts/p17_elec_dft.py malla       # grid box in the DFT frame (bohr) for Multiwfn
+  scripts/p17_esp_malla.sh H NH2 OH SH          # Multiwfn: ESP on that grid (mode 5, with LIBRETA)
+  (Multiwfn's point-list mode does not use LIBRETA: 5.5 points/s with 2 threads, ~10 h per group; abandoned.)
+Note: with `--tip dz2`, ppafm uses a pure quadrupole (σ = 0.7 Å by default): the "−0.1" of `-q` is its coefficient in
+ppafm's normalisation, not a charge (found in code review).
+  python -u scripts/p17_elec_dft.py simular     # ppafm with the DFT potential (dz² tip) and without it, same grid
+Criterion fixed before running. Outputs in sims/paquete3/elec_dft/<g>/<face>/df_k<k>_q<q>_A<a>.npz,
+in the same frame and box as the v3 simulations (sims/paquete2/variantes_v3).
 
-Convenciones comprobadas:
-- Multiwfn, modo 100 (lista de puntos): coordenadas en bohr; salida en u.a. (prueba de 3 puntos, 16-12).
-- ppafm 0.4.1: `generateElFF` cambia el signo de lo que lee («energy to potential»): espera la energía potencial del
-  electrón. Multiwfn da el potencial φ (positivo junto a los núcleos), así que se escribe −φ, en eV y en XSF
-  (ver `write_hartree_xsf`: con cube el campo sale traspuesto).
-- La malla del potencial se toma de FFLJ_z.xsf (n puntos, celda = n × paso, origen (0, 0, −4) Å).
+Checked conventions:
+- Multiwfn, mode 100 (point list): coordinates in bohr; output in a.u. (3-point test, 16 Dec).
+- ppafm 0.4.1: `generateElFF` flips the sign of what it reads ("energy to potential"): it expects the electron's
+  potential energy. Multiwfn gives the potential φ (positive near the nuclei), so −φ is written, in eV and as XSF
+  (see `write_hartree_xsf`: with cube the field comes out transposed).
+- The potential grid is taken from FFLJ_z.xsf (n points, cell = n × step, origin (0, 0, −4) Å).
 """
 import shutil
 import subprocess

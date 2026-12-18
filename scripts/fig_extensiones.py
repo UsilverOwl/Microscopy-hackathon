@@ -1,12 +1,12 @@
-"""Figuras de las extensiones del 17-12 para las diapositivas (inglés).
+"""Slide figures (English) for the extensions of 17 Dec.
 
-Uso: python scripts/fig_extensiones.py
-Salidas:
-- results/figures/fdbm_en.png: (a) validación del modelo de densidad completa frente al LJ en TOAT y H2Pc
-  (results/tables/p20_validacion_conocidas.csv, v2); (b) separación de parejas en el sitio de M4 con los cuatro modelos
-  (p18_separacion_detalle.csv: LJ con y sin electrostática, C2 v3; p20_fdbm_separacion_detalle.csv: FDBM con y sin).
-- results/figures/moleculas_en.png: encaje del esqueleto (ZNCC global, A = 1,25 Å, mejor cara) en las cuatro moléculas
-  de Murchison probadas (p4_aplicacion_M4_sitio.csv, e1_aplicacion_M1_sitio.csv, e2_aplicacion_M3/M7_sitio.csv).
+Usage: python scripts/fig_extensiones.py
+Outputs:
+- results/figures/fdbm_en.png: (a) validation of the full-density model against LJ on TOAT and H2Pc
+  (results/tables/p20_validacion_conocidas.csv, v2); (b) pair separation at the site of molecule 4 with the four models
+  (p18_separacion_detalle.csv: LJ with and without electrostatics, v3; p20_fdbm_separacion_detalle.csv: FDBM with and without).
+- results/figures/moleculas_en.png: skeleton fit (global ZNCC, A = 1.25 Å, best face) on the four Murchison molecules
+  tested (p4_aplicacion_M4_sitio.csv, e1_aplicacion_M1_sitio.csv, e2_aplicacion_M3/M7_sitio.csv).
 """
 import sys
 from pathlib import Path

@@ -1,15 +1,15 @@
-"""Plan vigente, paso P2b: alturas relativas medidas frente a dos predicciones independientes.
+"""Measured relative heights against two independent predictions.
 
-Uso: python -u scripts/p9_isodensidad.py
-Medida: altura del mínimo de Δf(z) en cada curva puntual sobre la molécula 4 (`p7_vpdata_M4.csv`, barrido 748),
-con la semidiferencia entre la rampa de bajada y la de subida como incertidumbre.
-Predicción 1 (densidad): altura de la superficie ρ = constante (ωB97X-D4/def2-TZVP, cubo de Multiwfn) vista desde la
-punta, en el mismo punto. La geometría DFT se superpone a la de ppafm con un giro rígido (Kabsch) y de ahí pasa a la
-malla experimental con la MISMA pose que usa la calibración P1b (`p8_calibracion_curvas.pose`).
-Predicción 2 (ppafm): altura del mínimo de la Δf(z) simulada en el mismo punto, con la punta y la amplitud de menor
-residuo de P1b para cada cara.
-Solo se comparan alturas RELATIVAS (a cada serie se le resta su media): ni la superficie de densidad ni el eje z de
-ppafm comparten origen con el piezo.
+Usage: python -u scripts/p9_isodensidad.py
+Measurement: height of the Δf(z) minimum in each point spectrum over molecule 4 (`p7_vpdata_M4.csv`, scan 748), with
+half the approach–retract difference as the uncertainty.
+Prediction 1 (density): height of the surface ρ = constant (ωB97X-D4/def2-TZVP, Multiwfn cube) seen from the tip, at
+the same point. The DFT geometry is superposed on the ppafm one with a rigid rotation (Kabsch) and from there taken to
+the experimental grid with the SAME pose the calibration uses (`p8_calibracion_curvas.pose`).
+Prediction 2 (ppafm): height of the minimum of the simulated Δf(z) at the same point, with the lowest-residual tip and
+amplitude of the calibration for each face.
+Only RELATIVE heights are compared (each series has its mean removed): neither the density surface nor the ppafm z
+axis shares an origin with the piezo.
 """
 import sys
 from pathlib import Path

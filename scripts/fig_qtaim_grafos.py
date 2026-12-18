@@ -1,11 +1,11 @@
-"""Grafos moleculares QTAIM del sitio R de la molécula 4 (H, NH2, OH, SH), para las diapositivas (inglés).
+"""QTAIM molecular graphs of site R of molecule 4 (H, NH2, OH, SH), for the slides (English).
 
-Uso: python scripts/fig_qtaim_grafos.py
-Entradas: sims/paquete3/qtaim_paths/<g>/{CPprop.txt, paths.txt} (Multiwfn: búsqueda de CP desde núcleos, puntos medios
-y triángulos; caminos (3,−3)–(3,−1); paths.txt en bohr, comprobado) y sims/paquete3/orca/<g>/opt.xyz
-(ωB97X-D4/def2-TZVP sobre geometría r²SCAN-3c). Salida: results/figures/qtaim_grafos_sitio_en.png.
-Proyección: plano medio de la molécula (Kabsch sobre la geometría v3 «arriba»); recorte de 5,5 Å alrededor del átomo
-del sitio (índice de `p14_detectabilidad.site_index`). Se anotan ρ y ∇²ρ (u.a.) en los BCP del sustituyente.
+Usage: python scripts/fig_qtaim_grafos.py
+Inputs: sims/paquete3/qtaim_paths/<g>/{CPprop.txt, paths.txt} (Multiwfn: CP search from nuclei, midpoints and
+triangles; (3,−3)–(3,−1) paths; paths.txt in bohr, checked) and sims/paquete3/orca/<g>/opt.xyz
+(ωB97X-D4/def2-TZVP on r²SCAN-3c geometry). Output: results/figures/qtaim_grafos_sitio_en.png.
+Projection: mean plane of the molecule (Kabsch on the v3 "up" geometry); 5.5 Å crop around the site atom
+(index from `p14_detectabilidad.site_index`). ρ and ∇²ρ (a.u.) are annotated at the substituent BCPs.
 """
 import importlib.util
 import re

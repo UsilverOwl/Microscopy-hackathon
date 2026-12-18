@@ -1,13 +1,13 @@
-"""B2: biblioteca de plantillas con parámetros molestos, validada en confórmeros que no ha visto.
+"""Template library over nuisance parameters, validated on conformers it has not seen.
 
-Uso: python -u scripts/p16_biblioteca_molestos.py
-Criterio en informes/PLAN_VIGENTE.md (B2), fijado antes de correr.
+Usage: python -u scripts/p16_biblioteca_molestos.py
+Criterion fixed before running.
 
-Mismo generador de casos y mismo método que N4 (`p3_recuperacion_sintetica.py`), con dos bibliotecas:
-- base: confórmero v3 con la punta del método (lo de N4);
-- enriquecida: v3 con las tres puntas (0,5; 0), (0,5; −0,1 e), (0,25; 0) + confórmeros indep-43 y c44 con la del método.
-La puntuación de cada grupo es el máximo de ZNCC sobre sus plantillas (cara, amplitud, altura, punta, confórmero).
-Temperatura ajustada con casos del confórmero c45; evaluación con casos de c46, que no entra en nada más.
+Same case generator and method as the synthetic test (`p3_recuperacion_sintetica.py`), with two libraries:
+- base: v3 conformer with the method's tip (as in the synthetic test);
+- enriched: v3 with the three tips (0.5; 0), (0.5; −0.1 e), (0.25; 0) + conformers indep-43 and c44 with the method's.
+Each group's score is the maximum ZNCC over its templates (face, amplitude, height, tip, conformer).
+Temperature fitted on cases of conformer c45; evaluation on cases of c46, which is used for nothing else.
 """
 import importlib.util
 import sys

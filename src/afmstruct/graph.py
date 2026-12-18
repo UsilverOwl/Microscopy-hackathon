@@ -1,10 +1,9 @@
-"""Grafo observado del núcleo: centros de anillo y adyacencia, a partir de la pila Δf.
+"""Observed graph of the core: ring centres and adjacency, from the Δf stack.
 
-Un anillo aromático aparece, tras un filtro laplaciano de gaussiana, como un hueco oscuro rodeado por una
-cresta brillante (las líneas de enlace). Un hueco se acepta como anillo si (a) en la mayor parte del círculo
-de radio de un hexágono el filtro es positivo y supera un nivel fijado (hay cresta, no solo «menos oscuro»)
-y (b) persiste en varios cortes de altura. El halo atractivo
-del borde de la molécula también da huecos, pero abiertos: el criterio de cierre los descarta.
+An aromatic ring appears, after a Laplacian-of-Gaussian filter, as a dark hollow surrounded by a bright ridge (the
+bond lines). A hollow is accepted as a ring if (a) over most of a circle of hexagon radius the filter is positive and
+above a fixed level (there is a ridge, not just "less dark") and (b) it persists over several height slices. The
+attractive halo at the edge of the molecule also gives hollows, but open ones: the closure criterion rejects them.
 """
 from __future__ import annotations
 

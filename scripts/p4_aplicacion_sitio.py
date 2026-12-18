@@ -1,14 +1,14 @@
-"""N5: el sitio del piloto en la pila REAL de M4. Sin probabilidades: la calibración sintética no se sostiene
-cuando cambia el modelo (N4 v3, ECE 0,33), así que se reportan puntuaciones y sus diferencias por corte.
+"""The studied site on the MEASURED stack of molecule 4. No probabilities: the synthetic calibration does not hold
+when the model changes (ECE 0.33 with another conformation), so scores and their per-slice differences are reported.
 
-Uso: python -u scripts/p4_aplicacion_sitio.py
-1. Pose global: la variante R = H (v3) se registra sobre la pila con la métrica local (LoG + máscara), giro libre,
-   para cada cara y amplitud. Esa pose se usa para todas las variantes.
-2. El centro del recorte se lleva del marco simulado al experimental con una imagen marcadora.
-3. Para cada grupo R: ZNCC por corte, en el recorte del sitio, entre la pila real y la simulación de esa variante
-   colocada con la pose global, permitiendo un desplazamiento local común de ± `busqueda_local_px` y un desfase
-   de altura propio de cada grupo (`desfases_z_A`).
-4. Prueba de cortes retenidos: la pose se ajusta solo con los cortes pares y se evalúa en los impares.
+Usage: python -u scripts/p4_aplicacion_sitio.py
+1. Global pose: variant R = H (v3) is registered on the stack with the local metric (LoG + mask), free rotation,
+   for each face and amplitude. That pose is used for every variant.
+2. The crop centre is carried from the simulated to the experimental frame with a marker image.
+3. For each group R: per-slice ZNCC, in the site crop, between the measured stack and the simulation of that variant
+   placed with the global pose, allowing a common local shift of ± `busqueda_local_px` and a height offset per
+   group (`desfases_z_A`).
+4. Held-out slices test: the pose is fitted on the even slices only and evaluated on the odd ones.
 """
 import sys
 from multiprocessing import Pool

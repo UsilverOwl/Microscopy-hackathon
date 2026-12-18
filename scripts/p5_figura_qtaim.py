@@ -1,11 +1,11 @@
-"""Figura: grafo QTAIM de la molécula 4 (R = H, ωB97X-D4/def2-TZVP) superpuesto a la imagen medida de M4.
+"""Figure: QTAIM graph of molecule 4 (R = H, ωB97X-D4/def2-TZVP) overlaid on the measured image.
 
-Uso: python -u scripts/p5_figura_qtaim.py
-La molécula se coloca con la pose del registro global (métrica local, giro libre) de la variante R = H, para la
-cara y amplitud indicadas en `configs/simulacion.yaml → figura_qtaim`. Las posiciones atómicas y los puntos
-críticos se llevan del marco simulado al experimental con una transformación afín ajustada a marcadores que
-pasan por las mismas operaciones que la imagen. Advertencia que debe acompañar a la figura: una línea nítida en
-AFM con punta CO no es un camino de enlace; aquí solo se muestra dónde caen unos y otros.
+Usage: python -u scripts/p5_figura_qtaim.py
+The molecule is placed with the global registration pose (local metric, free rotation) of variant R = H, for the
+face and amplitude given in `configs/simulacion.yaml → figura_qtaim`. Atomic positions and critical points are carried
+from the simulated to the experimental frame with an affine transform fitted to markers that go through the same
+operations as the image. Caveat that must go with the figure: a sharp line in CO-tip AFM is not a bond path; this
+only shows where each falls.
 """
 import re
 import sys

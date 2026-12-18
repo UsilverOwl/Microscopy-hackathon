@@ -1,11 +1,11 @@
-"""A-FDBM: modelo de densidad completa (Pauli por solapamiento de densidades DFT) con ppafm.
+"""Full-density-based model (Pauli repulsion from the overlap of DFT densities) with ppafm.
 
-Uso:
-  python -u scripts/p20_fdbm.py prueba     # paso (1): densidades de punta (CO) y muestra (M4, R = H, cara abajo) en la
-                                           # malla de ppafm y energía de Pauli; criterio en PLAN_VIGENTE (A-FDBM)
-Parámetros del FDBM: A = 12, β = 1,2 (ppafm 2024, sec. 2.2.4). Densidades de Multiwfn (u.a., e/bohr³) pasadas a e/Å³.
-La densidad de la punta va con el O (partícula sonda) en el origen de la malla y envuelta periódicamente, porque
-ppafm la convoluciona por FFT con la de la muestra (convención por comprobar con este mismo paso).
+Usage:
+  python -u scripts/p20_fdbm.py prueba     # step (1): tip (CO) and sample (molecule 4, R = H, face down) densities on
+                                           # the ppafm grid and Pauli energy; criterion fixed before running
+FDBM parameters: A = 12, β = 1.2 (ppafm 2024, sec. 2.2.4). Multiwfn densities (a.u., e/bohr³) converted to e/Å³.
+The tip density has the O (probe particle) at the grid origin and is wrapped periodically, because ppafm convolves
+it by FFT with the sample's (convention checked in this same step).
 """
 import shutil
 import subprocess

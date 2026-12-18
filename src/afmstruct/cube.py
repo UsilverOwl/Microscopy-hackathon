@@ -1,8 +1,8 @@
-"""Lectura de archivos cube (Gaussian) de densidad y potencial electrostático.
+"""Reading of Gaussian cube files of density and electrostatic potential.
 
-Lector propio para tener los valores tal como están en el archivo (unidades atómicas) y la geometría de la
-malla explícita. `ppafm.io.loadCUBE` (0.4.1) multiplica los valores por 27,2114 (hartree → eV), lo que solo
-tiene sentido para cubos de potencial, y devuelve los ejes en orden (z, y, x).
+Own reader, to keep the values as they are in the file (atomic units) and the grid geometry explicit.
+`ppafm.io.loadCUBE` (0.4.1) multiplies the values by 27.2114 (hartree → eV), which only makes sense for potential
+cubes, and returns the axes in (z, y, x) order.
 """
 from __future__ import annotations
 

@@ -1,12 +1,10 @@
-"""N3: variantes de la molécula 4 en el sitio del piloto (un R de la biblioteca cada vez) y señal disponible
-para distinguirlas: diferencia entre sus imágenes simuladas en un recorte alrededor del sitio, en unidades
-del ruido medido.
+"""Variants of molecule 4 at the studied site (one R from the library at a time) and the signal available to tell
+them apart: difference between their simulated images in a crop around the site, in units of the measured noise.
 
-Uso: python -u scripts/p2_variantes_sitio.py [configs/simulacion.yaml]
-Todas las variantes se superponen sobre el esqueleto de la de R = H y se simulan en la misma caja, de modo que
-sus imágenes son comparables píxel a píxel. Un solo confórmero por grupo (semilla fija): los rotámeros quedan
-pendientes y se declara. La diferencia calculada supone registro, altura y amplitud conocidos: es una cota
-superior de lo distinguible.
+Usage: python -u scripts/p2_variantes_sitio.py [configs/simulacion.yaml]
+All variants are superposed on the skeleton of R = H and simulated in the same box, so their images are comparable
+pixel by pixel. One conformer per group (fixed seed): rotamers are left out and this is stated. The computed
+difference assumes known registration, height and amplitude: it is an upper bound on what can be distinguished.
 """
 import itertools
 import sys

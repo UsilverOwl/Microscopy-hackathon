@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# B1, capa DFT: potencial electrostático (ωB97X-D4/def2-TZVP, Multiwfn) en una caja de ±15 bohr (±7,9 Å; la extensión se da en bohr) centrada en el átomo del
-# sitio R (índice de p14_detectabilidad.py --indices) de cada variante de sims/paquete3/orca. Salida: sims/paquete3/esp_sitio/esp_<g>.cub. Reanudable.
+# Detectability, DFT layer: electrostatic potential (ωB97X-D4/def2-TZVP, Multiwfn) in a ±15 bohr box (±7.9 Å) centred
+# on the site-R atom (index from p14_detectabilidad.py --indices) of each variant in sims/paquete3/orca.
+# Output: sims/paquete3/esp_sitio/esp_<g>.cub. Resumable.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export OMP_NUM_THREADS=2 MULTIWFN_TIMEOUT=3600
 OUT="$ROOT/sims/paquete3/esp_sitio"; mkdir -p "$OUT"

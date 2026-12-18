@@ -1,12 +1,12 @@
-"""Plan vigente, paso P2e: ¿pone el método primera a una molécula de estructura conocida (PTCDA)?
+"""Validation on a known molecule: does the method rank PTCDA first?
 
-Uso: python -u scripts/p10_validacion_ptcda.py
-Dato: imagen Δf a altura constante de PTCDA sobre Ag(111) (barrido 1342), del zip de BNL Box; se lee sin extraer.
-La ventana medida son los píxeles con Topo = z_setpoint; se recorta y se remuestrea al paso de la simulación.
-Candidatas: PTCDA, cuatro señuelos de su tamaño y familia (`candidatos_nuevos`) y las 19 candidatas de N1 (simulaciones
-ya hechas en `senuelos.salida`). Mismo espacio de búsqueda que N1 para todas: 2 caras × amplitudes de ppafm (pico a
-pico) × espejo × giro libre (grueso y afinado) × altura; métrica: ZNCC local (−LoG + máscara de la molécula).
-Criterio en `informes/PLAN_VIGENTE.md` (P2e).
+Usage: python -u scripts/p10_validacion_ptcda.py
+Data: constant-height Δf image of PTCDA on Ag(111) (scan 1342), from the organisers' BNL Box zip; read without
+extracting. The measured window is the pixels with Topo = z_setpoint; it is cropped and resampled to the simulation step.
+Candidates: PTCDA, four decoys of its size and family (`candidatos_nuevos`) and the 19 candidates of the decoy test
+(simulations already in `senuelos.salida`). Same search space for all: 2 faces × ppafm amplitudes (peak to peak) ×
+mirror × free rotation (coarse and refined) × height; metric: local ZNCC (−LoG + molecule mask).
+Acceptance criterion fixed before running (top 3).
 """
 import io
 import sys

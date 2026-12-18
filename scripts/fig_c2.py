@@ -1,6 +1,6 @@
-"""C2 para las diapositivas (inglés): efecto de la electrostática DFT (punta dz²) en la separación de grupos y en el
-sitio de M4. Uso: python scripts/fig_c2.py → results/figures/c2_electrostatica_en.png
-Entradas: results/tables/p18_separacion_detalle.csv y p18_sitio_M4.csv (scripts/p18_elec_dft_analisis.py, v3)."""
+"""Slide figure (English): effect of the DFT electrostatics (dz² tip) on group separation and on the site of
+molecule 4. Usage: python scripts/fig_c2.py → results/figures/c2_electrostatica_en.png
+Inputs: results/tables/p18_separacion_detalle.csv and p18_sitio_M4.csv (scripts/p18_elec_dft_analisis.py, v3)."""
 import sys
 from pathlib import Path
 

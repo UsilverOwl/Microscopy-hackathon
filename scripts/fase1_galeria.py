@@ -1,10 +1,10 @@
-"""Fase 1: galería de vistas rápidas. SOLO LECTURA sobre data/raw.
+"""Phase 1: quick-look gallery. READ-ONLY on data/raw.
 
-Uso: python scripts/fase1_galeria.py [configs/fase1.yaml]
-Por molécula genera:
-  <mol>_canales.png : filas = barridos, columnas = canales (config `canales_galeria`).
-  <mol>_df_pila.png : solo Δf de los barridos a altura constante (z_servo_CP = 0), en orden de barrido.
-Escala de grises recortada a los percentiles `percentiles_contraste` de cada imagen (solo visualización).
+Usage: python scripts/fase1_galeria.py [configs/fase1.yaml]
+Per molecule it writes:
+  <mol>_canales.png : rows = scans, columns = channels (config `canales_galeria`).
+  <mol>_df_pila.png : only the Δf of constant-height scans (z_servo_CP = 0), in scan order.
+Grey scale clipped to the `percentiles_contraste` percentiles of each image (display only).
 """
 import sys
 from multiprocessing import Pool

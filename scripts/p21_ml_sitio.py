@@ -1,16 +1,17 @@
-"""P21: aprendizaje automático sobre simulaciones para el sitio de M4, validado contra sus propios límites.
+"""Machine learning on simulations for the site of molecule 4, validated against its own limits.
 
-Plan y criterios (registrados antes de correr): informes/plan_ml.md; parámetros: configs/ml.yaml.
+Plan and acceptance criteria were committed before running; parameters and criteria: configs/ml.yaml.
 
-Uso:
-  python -u scripts/p21_ml_sitio.py datos     # poses reales, ventanas giradas, casos sintéticos y variables
-  python -u scripts/p21_ml_sitio.py evaluar   # modelos, validación dejando fuera un dominio, líneas base, niveles, P1, P3
-  python -u scripts/p21_ml_sitio.py m4        # fuera de distribución y aplicación a la pila medida (si procede)
+Usage:
+  python -u scripts/p21_ml_sitio.py datos     # real poses, rotated windows, synthetic cases and features
+  python -u scripts/p21_ml_sitio.py evaluar   # models, leave-one-domain-out validation, baselines, levels, P1, P3
+  python -u scripts/p21_ml_sitio.py m4        # out-of-distribution check and application to the measured stack (if allowed)
+  (other stages: conocidas, qtaim, descriptores, dentro; see the end of the file)
 
-Marco: todo se hace en el marco del EXPERIMENTO. Cada simulación se gira con la pose real de su cara y amplitud
-(la misma de p4_aplicacion_sitio.py, recalculada y comprobada contra su tabla), y el recorte se centra en el sitio.
-Así los casos sintéticos y la pila medida comparten orientación, píxel y eje de barrido (el ruido se correlaciona a lo
-largo de x, como el real).
+Frame: everything is done in the frame of the EXPERIMENT. Each simulation is rotated with the real pose of its face
+and amplitude (the one from p4_aplicacion_sitio.py, recomputed and checked against its table), and the crop is centred
+on the site. Synthetic cases and the measured stack thus share orientation, pixel and scan axis (the noise is
+correlated along x, as the real one).
 """
 import os
 import sys

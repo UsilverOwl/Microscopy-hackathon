@@ -1,7 +1,7 @@
-"""Estructura propuesta para la molécula 4 (Frye-Jones y col. 2026, Fig. 10, nº 4) con el sitio R estudiado.
+"""Proposed structure of molecule 4 (Frye-Jones et al. 2026, Fig. 10, no. 4) with the studied site R.
 
-Uso: python scripts/fig_estructura_M4.py  → results/figures/estructura_M4_sitio_en.png (para las diapositivas).
-SMILES de `configs/simulacion.yaml` (variantes.smiles_con_R); el primer comodín es el sitio R (D11), el otro se deja en H.
+Usage: python scripts/fig_estructura_M4.py  → results/figures/estructura_M4_sitio_en.png (for the slides).
+SMILES from `configs/simulacion.yaml` (variantes.smiles_con_R); the first wildcard is site R, the other is left as H.
 """
 from pathlib import Path
 

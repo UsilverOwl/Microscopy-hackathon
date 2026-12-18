@@ -1,8 +1,8 @@
-"""N6: DFT y QTAIM de una variante de la molécula 4 (niveles de D9, en configs/simulacion.yaml → orca).
+"""DFT and QTAIM of one variant of molecule 4 (project DFT levels, in configs/simulacion.yaml → orca).
 
-Uso: python -u scripts/p5_orca_qtaim.py <grupo>
-Cadena: geometría xTB de variantes_v3 → optimización r2SCAN-3c → punto único wB97X-D4/def2-TZVP → orca_2aim →
-Multiwfn (puntos críticos). Reanudable: se salta los pasos ya terminados con normalidad.
+Usage: python -u scripts/p5_orca_qtaim.py <group>
+Chain: xTB geometry from variantes_v3 → r2SCAN-3c optimisation → wB97X-D4/def2-TZVP single point → orca_2aim →
+Multiwfn (critical points). Resumable: skips steps that already finished normally.
 """
 import subprocess
 import sys

@@ -1,8 +1,8 @@
-"""A9, paso (d): DFT y QTAIM de las moléculas conocidas (niveles de D9; cargas de Hirshfeld en el punto único).
+"""DFT and QTAIM of the known molecules (project DFT levels; Hirshfeld charges in the single point).
 
-Uso: python -u scripts/p11_orca_conocidas.py <molécula>      (H2Pc o TOAT; bloque `conocidas_atomos`)
-Cadena: RDKit (semilla del proyecto) → xTB → ORCA r2SCAN-3c (opt) → ωB97X-D4/def2-TZVP + Hirshfeld (punto único)
-→ orca_2aim → Multiwfn (puntos críticos). Reanudable. Fase gas, como en todo el proyecto.
+Usage: python -u scripts/p11_orca_conocidas.py <molecule>      (H2Pc or TOAT; block `conocidas_atomos`)
+Chain: RDKit (project seed) → xTB → ORCA r2SCAN-3c (opt) → ωB97X-D4/def2-TZVP + Hirshfeld (single point)
+→ orca_2aim → Multiwfn (critical points). Resumable. Gas phase, as everywhere in the project.
 """
 import subprocess
 import sys

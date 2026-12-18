@@ -1,9 +1,9 @@
-"""N2: cordura del simulador. ¿ppafm, con qué parámetros de punta y a qué alturas, da imágenes en las que el
-detector de anillos recupera los anillos de moléculas planas de estructura conocida?
+"""Simulator sanity check: with which tip parameters and at which heights does ppafm give images in which the ring
+detector recovers the rings of planar molecules of known structure?
 
-Uso: python -u scripts/p2_cordura_simulador.py [configs/simulacion.yaml]
-Para cada molécula, rigidez lateral, carga de punta y amplitud, se desliza una ventana en z sobre la pila
-simulada y se cuentan anillos recuperados (a menos de `tolerancia_centro_A` de un centro real) y falsos.
+Usage: python -u scripts/p2_cordura_simulador.py [configs/simulacion.yaml]
+For each molecule, lateral stiffness, tip charge and amplitude, a z window slides over the simulated stack and the
+rings recovered (within `tolerancia_centro_A` of a true centre) and false ones are counted.
 """
 import sys
 from multiprocessing import Pool

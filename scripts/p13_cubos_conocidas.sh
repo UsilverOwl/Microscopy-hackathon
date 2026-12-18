@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# A9 (d): cubos de densidad y de potencial electrostático (Multiwfn) de las moléculas conocidas. Reanudable.
-# Menú de Multiwfn: 5 = malla; 1 densidad, 12 potencial electrostático total; 1 = calidad baja; 2 = exportar cubo.
+# Density and electrostatic potential cubes (Multiwfn) of the known molecules. Resumable.
+# Multiwfn menu: 5 = grid; 1 density, 12 total electrostatic potential; 1 = low quality; 2 = export cube.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export OMP_NUM_THREADS=4 MULTIWFN_TIMEOUT=5400

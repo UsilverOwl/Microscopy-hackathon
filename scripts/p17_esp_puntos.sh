@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# C2: ESP ωB97X-D4/def2-TZVP (Multiwfn, modo 100: lista de puntos en bohr) en la malla de p17_elec_dft.py puntos.
+# DFT electrostatics: ωB97X-D4/def2-TZVP ESP (Multiwfn, mode 100: point list in bohr) on the grid of `p17_elec_dft.py puntos`.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export OMP_NUM_THREADS=4 MULTIWFN_TIMEOUT=14400
 for g in "$@"; do

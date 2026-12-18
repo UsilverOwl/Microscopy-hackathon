@@ -1,9 +1,9 @@
-"""P2e, sensibilidad del puesto de PTCDA a la máscara de la molécula.
+"""Sensitivity of the PTCDA rank to the molecule mask.
 
-Uso: python -u scripts/p10b_sensibilidad_mascara.py
-Repite el registro de `p10_validacion_ptcda.py` (mismas candidatas, mismas simulaciones, misma búsqueda; espejo libre
-también en el afinado) con la amplitud del instrumento y con la máscara erosionada 0, 7 y 15 px. Deduplica las
-candidatas por SMILES canónico (s01 = perileno). Informa el puesto de PTCDA y de perileno con cada máscara.
+Usage: python -u scripts/p10b_sensibilidad_mascara.py
+Repeats the registration of `p10_validacion_ptcda.py` (same candidates, same simulations, same search; mirror also
+free in the refinement) at the instrument's amplitude and with the mask eroded by 0, 7 and 15 px. Deduplicates the
+candidates by canonical SMILES (s01 = perylene). Reports the rank of PTCDA and perylene for each mask.
 """
 import sys
 from multiprocessing import Pool

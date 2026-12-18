@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Plan vigente, paso 2: cubos de densidad electrónica y de su laplaciano (Multiwfn) para las variantes con DFT.
-# Uso: scripts/p8_cubos_densidad.sh        Reanudable: se salta lo que ya existe.
-# Menú de Multiwfn: 5 = malla; 1 = densidad o 3 = laplaciano; 2 = calidad media; 2 = exportar cubo; 0, q = salir.
+# Electron density and Laplacian cubes (Multiwfn) for the variants with DFT.
+# Usage: scripts/p8_cubos_densidad.sh        Resumable: skips what already exists.
+# Multiwfn menu: 5 = grid; 1 = density or 3 = Laplacian; 2 = medium quality; 2 = export cube; 0, q = quit.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export OMP_NUM_THREADS=4 MULTIWFN_TIMEOUT=3000

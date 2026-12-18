@@ -1,11 +1,11 @@
-"""Figuras de apoyo en inglés para las diapositivas de respaldo (rehechas desde las tablas, con el estilo de diapositiva).
+"""Backup-slide figures in English (redrawn from the tables, in the slide style).
 
-Uso: python scripts/fig_respaldo.py
-Salidas en results/figures/:
-- respaldo_recuperacion_en.png: recuperación sintética del grupo (p3_recuperacion_v3_resumen.csv; top-1 con IC 95 %).
-- respaldo_ptcda_en.png: PTCDA frente a 23 candidatas (p10_validacion_ptcda.csv; mejor ZNCC local por candidata).
-- respaldo_curvas_en.png: curvas Δf(z): perfil medido frente a simulado (p8b_diagnostico_perfil_z.csv) y rms frente a
-  los señuelos (p9_senuelos_curvas_resumen.csv).
+Usage: python scripts/fig_respaldo.py
+Outputs in results/figures/:
+- respaldo_recuperacion_en.png: synthetic recovery of the group (p3_recuperacion_v3_resumen.csv; top-1 with 95 % CI).
+- respaldo_ptcda_en.png: PTCDA against 23 candidates (p10_validacion_ptcda.csv; best local ZNCC per candidate).
+- respaldo_curvas_en.png: Δf(z) curves: measured against simulated profile (p8b_diagnostico_perfil_z.csv) and rms
+  against the decoys (p9_senuelos_curvas_resumen.csv).
 """
 import sys
 from pathlib import Path

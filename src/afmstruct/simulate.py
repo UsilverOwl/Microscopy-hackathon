@@ -1,7 +1,7 @@
-"""De un SMILES a una pila Δf simulada: RDKit → xTB (fase gas) → ppafm (Lennard-Jones, punta CO).
+"""From a SMILES to a simulated Δf stack: RDKit → xTB (gas phase) → ppafm (Lennard-Jones, CO tip).
 
-Aproximaciones (documentadas, no ocultas): geometría de fase gas sin sustrato; la molécula se orienta con su
-plano medio de átomos pesados en z = 0; punta sin carga; amplitud de oscilación como parámetro.
+Approximations (documented, not hidden): gas-phase geometry without substrate; the molecule is oriented with the mean
+plane of its heavy atoms at z = 0; uncharged tip; oscillation amplitude as a parameter.
 """
 from __future__ import annotations
 

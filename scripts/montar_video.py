@@ -1,15 +1,15 @@
-"""Monta el video de 2–3 min: diapositivas de diapositivas_v2_en.pdf + audios grabados + subtítulos.
+"""Assembles the 2–3 min video: slides of diapositivas_v2_en.pdf + recorded audio + subtitles.
 
-Uso: python scripts/montar_video.py <carpeta_audios> <carpeta_salida> [--tempo 1.06]
-Necesita ffmpeg (afftdn, loudnorm, libass) y, para los tiempos de los subtítulos, faster-whisper (--whisper <python>).
+Usage: python scripts/montar_video.py <audio folder> <output folder> [--tempo 1.06]
+Needs ffmpeg (anlmdn, loudnorm, libass) and, for the subtitle timing, faster-whisper (--whisper <python>).
 
-Pasos:
-1. Audio por diapositiva: paso alto 80 Hz, reducción de ruido por medias no locales (anlmdn, s = 3: baja el fondo
-   unos 20 dB sin tocar el nivel de la voz; afftdn apenas lo movía), pausas de más de 0,4 s acortadas a 0,3 s, y al final loudnorm (EBU R128, −16 LUFS) y un ligero
-   aumento de ritmo sin cambiar el tono (atempo).
-2. Cada diapositiva se muestra mientras dura su audio, más un respiro de 0,45 s.
-3. Subtítulos: el texto es el del guion (lo que se lee); los tiempos salen de las marcas por palabra de
-   faster-whisper sobre el audio ya procesado. Se queman en una banda bajo la diapositiva y se escribe también el .srt.
+Steps:
+1. Audio per slide: 80 Hz high-pass, non-local-means denoising (anlmdn, s = 3: lowers the background by about 20 dB
+   without changing the voice level; afftdn barely moved it), pauses longer than 0.4 s shortened to 0.3 s, then
+   loudnorm (EBU R128, −16 LUFS) and a slight speed-up without pitch change (atempo).
+2. Each slide is shown while its audio lasts, plus a 0.45 s breath.
+3. Subtitles: the text is the script's (what is read); the timing comes from faster-whisper word timestamps on the
+   processed audio. They are burned into a band below the slide, and an .srt is also written.
 """
 import argparse
 import json

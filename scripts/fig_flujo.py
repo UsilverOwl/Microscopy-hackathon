@@ -1,8 +1,8 @@
-"""Diagrama del flujo de trabajo para las diapositivas (inglés), versión de presentación.
+"""Workflow diagram for the slides (English), presentation version.
 
-Uso: python scripts/fig_flujo.py → results/figures/flujo_en.png
-Cinco pasos numerados en una fila y dos capas debajo (estructura electrónica y validación). Cada texto se mide con el
-renderizador y se reduce si no cabe en su caja.
+Usage: python scripts/fig_flujo.py → results/figures/flujo_en.png
+Five numbered steps in a row and two layers below (electronic structure and validation). Each text is measured with
+the renderer and shrunk if it does not fit its box.
 """
 import sys
 from pathlib import Path

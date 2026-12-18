@@ -1,10 +1,10 @@
-"""¿Qué variantes de la molécula 4 tienen una fórmula presente en la tabla de masas del extracto de acetona?
+"""Which variants of molecule 4 have a formula present in the mass table of the acetone extract?
 
-Uso: python -I scripts/p6_formulas_ms.py
-La tabla `Formulas-CnHnNnOn-DBE-Acetone.txt` (Zenodo 18891055) lista C, H, N, O y DBE. El 69 % de sus filas tiene
-H impar, lo que indica iones; por eso se busca la fórmula neutra de cada variante con un H más (protonada) y con
-un H menos (desprotonada). Solo cubre C, H, N, O: las variantes con S no pueden cotejarse aquí.
-Cotejo por composición elemental; que una fórmula esté en la tabla no prueba que sea esta molécula.
+Usage: python -I scripts/p6_formulas_ms.py
+The table `Formulas-CnHnNnOn-DBE-Acetone.txt` (Zenodo 18891055) lists C, H, N, O and DBE. 69 % of its rows have an
+odd H count, which indicates ions; so the neutral formula of each variant is searched with one H more (protonated) and
+one H less (deprotonated). It only covers C, H, N, O: variants with S cannot be checked here.
+Match by elemental composition; a formula in the table does not prove it is this molecule.
 """
 import re
 from pathlib import Path

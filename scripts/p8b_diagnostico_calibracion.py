@@ -1,12 +1,12 @@
-"""Diagnóstico de P1b: ¿en qué difiere la Δf(z) simulada de la medida?
+"""Diagnosis of the failed calibration: how does the simulated Δf(z) differ from the measured one?
 
-Uso: python -u scripts/p8b_diagnostico_calibracion.py
-No ajusta nada que se use después. Para cada cara, punta y amplitud repite la comparación de
-`p8_calibracion_curvas.py` (mismos puntos, misma pose, mismo desfase de altura común) y añade:
-  1. el residuo si se permite UN factor de escala global sobre la simulación (mínimos cuadrados, junto con el desfase);
-  2. la curva media medida y simulada frente a z, y su cociente en el tramo lejano (alcance de la atracción).
-Si con la escala libre el residuo baja del umbral, lo que falla es la magnitud (rigidez o frecuencia del sensor,
-atracción global); si no baja, falla la forma (alcance), y eso apunta a una interacción que el modelo no tiene.
+Usage: python -u scripts/p8b_diagnostico_calibracion.py
+Fits nothing that is used later. For each face, tip and amplitude it repeats the comparison of
+`p8_calibracion_curvas.py` (same points, same pose, same common height offset) and adds:
+  1. the residual if ONE global scale factor on the simulation is allowed (least squares, together with the offset);
+  2. the mean measured and simulated curve against z, and their ratio in the far range (reach of the attraction).
+If the residual drops below the threshold with the free scale, the magnitude is wrong (stiffness or sensor frequency,
+global attraction); if not, the shape is wrong (reach), which points to an interaction the model lacks.
 """
 import sys
 from multiprocessing import Pool

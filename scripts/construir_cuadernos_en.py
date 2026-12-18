@@ -1,11 +1,11 @@
-"""Construye los cuadernos públicos en inglés (notebooks/en/) y los ejecuta.
+"""Builds the public notebooks in English (notebooks/en/) and executes them.
 
-01 y 02 son la versión en inglés de los cuadernos en español de notebooks/ (mismo código y mismas tablas, texto y
-etiquetas traducidos; en 02 se usan las figuras _en de las diapositivas y se añade una nota de qué vino después).
-03 es nuevo: lectura guiada del aprendizaje automático (scripts/p21_ml_sitio.py) a partir de results/tables/p21_ml_*.
-Ningún cuaderno calcula: leen tablas y figuras.
+01 and 02 are the English versions of the Spanish notebooks in notebooks/ (same code and tables, translated text and
+labels; 02 uses the slides' _en figures and adds a note on what came later).
+03 is new: a guided reading of the machine-learning step (scripts/p21_ml_sitio.py) from results/tables/p21_ml_*.
+No notebook computes anything: they read tables and figures.
 
-Uso: python scripts/construir_cuadernos_en.py      (requiere nbformat y nbconvert; el 01 necesita data/processed)
+Usage: python scripts/construir_cuadernos_en.py      (needs nbformat and nbconvert; 01 needs data/processed)
 """
 import sys
 from pathlib import Path

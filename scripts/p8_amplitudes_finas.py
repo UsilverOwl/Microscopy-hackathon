@@ -1,8 +1,8 @@
-"""Plan vigente, paso 1a: Δf simulado con una malla fina de amplitudes, a partir de las fuerzas ya calculadas.
+"""Simulated Δf on a fine grid of amplitudes, from the forces already computed.
 
-Uso: python -u scripts/p8_amplitudes_finas.py
-No repite la relajación de la punta: `ppafm-plot-results` convierte las fuerzas guardadas (OutFz) en Δf para cada
-amplitud. Escribe df_k<k>_q<q>_A<a>.npz en `<variantes>/<variante>/<cara>/fino/`.
+Usage: python -u scripts/p8_amplitudes_finas.py
+Does not repeat the tip relaxation: `ppafm-plot-results` turns the saved forces (OutFz) into Δf for each amplitude.
+Writes df_k<k>_q<q>_A<a>.npz in `<variantes>/<variant>/<face>/fino/`.
 """
 import os
 import subprocess

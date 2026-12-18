@@ -1,11 +1,11 @@
-"""Transcripción de las estructuras propuestas en la Fig. 10 del PSJ (moléculas 4, 6 y 13) a SMILES.
+"""Transcription of the structures proposed in Fig. 10 of the reference article (molecules 4, 6 and 13) to SMILES.
 
-TRANSCRIPCIÓN MANUAL desde la figura (reference/papers/psj2026_fryejones.pdf, p. 15): PENDIENTE DE VERIFICAR POR PETER.
-Los núcleos policíclicos de 4 y 6 se construyen desde una lista explícita de enlaces leída vértice a vértice,
-para no depender de un SMILES tecleado a mano. Los grupos R del artículo se representan con átomos comodín [*].
+MANUAL TRANSCRIPTION from the figure (Frye-Jones et al. 2026, p. 15), not independently verified; see
+`p1_extraer_estructuras_pdf.py` for the automatic extraction from the PDF vector graphics. The polycyclic cores of 4 and 6 are built from an explicit bond
+list read vertex by vertex, so as not to depend on a hand-typed SMILES. The article's R groups are wildcard atoms [*].
 
-Uso: python scripts/p1_estructuras_psj.py
-Escribe configs/estructuras_psj.yaml y results/figures/estructuras_psj_propuestas.png
+Usage: python scripts/p1_estructuras_psj.py
+Writes configs/estructuras_psj.yaml and results/figures/estructuras_psj_propuestas.png
 """
 from pathlib import Path
 

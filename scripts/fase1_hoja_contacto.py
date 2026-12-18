@@ -1,7 +1,7 @@
-"""Fase 1: hoja de contacto para relacionar carpetas M* con la Figura 10 del PSJ. SOLO LECTURA sobre data/raw.
+"""Phase 1: contact sheet to match the M* dataset folders to Figure 10 of the reference article. READ-ONLY on data/raw.
 
-Por molécula: 4 barridos de ventana completa (relleno > relleno_min, sin píxeles saturados) repartidos
-entre la altura más baja y la mediana, recortados a la ventana recién medida. Uso: python scripts/fase1_hoja_contacto.py
+Per molecule: 4 full-window scans (fill > relleno_min, no saturated pixels) spread between the lowest and the median
+height, cropped to the freshly measured window. Usage: python scripts/fase1_hoja_contacto.py
 """
 import sys
 from pathlib import Path

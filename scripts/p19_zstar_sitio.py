@@ -1,9 +1,9 @@
-"""D1: mapa z* (altura del mínimo de Δf) en el sitio de M4, medido frente a simulado para los 10 grupos R.
+"""Height map z* (height of the Δf minimum) at the site of molecule 4, measured against simulated for the 10 groups R.
 
-Uso: python -u scripts/p19_zstar_sitio.py
-Criterio en informes/PLAN_VIGENTE.md (D1), fijado antes de calcular. Reutiliza la pose y el recorte del sitio de
-`p4_aplicacion_sitio.py` (N5 v2: variante R = H v3, A = 1,25 Å, los 11 cortes) y `features.zmin_map`.
-Salida: results/tables/p19_zstar_sitio.csv.
+Usage: python -u scripts/p19_zstar_sitio.py
+Criterion fixed before computing. Reuses the pose and site crop of `p4_aplicacion_sitio.py` (variant R = H v3,
+A = 1.25 Å, all 11 slices) and `features.zmin_map`.
+Output: results/tables/p19_zstar_sitio.csv.
 """
 import importlib.util
 import sys

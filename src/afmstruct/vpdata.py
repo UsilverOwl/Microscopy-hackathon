@@ -1,8 +1,7 @@
-"""Lectura de espectros puntuales de GXSM (`.vpdata`, «Vector Probe»): curvas frente a Z en un punto de la imagen.
+"""Reading of GXSM point spectra (`.vpdata`, "Vector Probe"): curves against Z at one point of the image.
 
-Formato verificado sobre los archivos del dataset (NOTAS_FASE_2.md, N13): cabecera de líneas `#`, tabla de canales
-con su factor de escala, lista de secciones (`# S[i]`) y una tabla de datos separada por tabuladores cuya línea
-de nombres empieza por `#C Index`. Los valores ya vienen en unidades físicas.
+Format checked on the dataset files: header of `#` lines, channel table with its scale factor, list of sections
+(`# S[i]`) and a tab-separated data table whose name line starts with `#C Index`. Values are already in physical units.
 """
 from __future__ import annotations
 

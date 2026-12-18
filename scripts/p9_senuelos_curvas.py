@@ -1,13 +1,13 @@
-"""Plan vigente, paso P2d: molécula del artículo frente a los señuelos de N1, juzgadas con las curvas puntuales.
+"""The article's molecule against the decoys, judged by the point spectra.
 
-Uso: python -u scripts/p9_senuelos_curvas.py
-Para cada candidata de `senuelos.candidatos` (simulaciones de N1 en `senuelos.salida`, punta 0,5 N/m sin carga):
-1. pose sobre la pila de M4: registro local (−LoG + máscara), afinado ±`ventana_angulo_deg` alrededor del giro y espejo
-   que N1 guardó (`ajuste_A*.json`), con la amplitud `amplitud_pose_A`; misma pose para las tres amplitudes;
-2. en los 7 puntos de curva sobre la molécula (los mismos de P1b), Δf(z) simulada frente a la medida:
-   residuo rms en Hz con un desfase de altura común (como P1b, criterio rms global), y
-   r de Pearson entre la altura medida del pozo y la simulada (primer mínimo local; como P2b).
-Cada métrica toma, por candidata, lo mejor de 2 caras × 3 amplitudes. Criterio en `informes/PLAN_VIGENTE.md` (P2d).
+Usage: python -u scripts/p9_senuelos_curvas.py
+For each candidate in `senuelos.candidatos` (decoy-test simulations in `senuelos.salida`, 0.5 N/m uncharged tip):
+1. pose on the molecule-4 stack: local registration (−LoG + mask), refined ±`ventana_angulo_deg` around the rotation
+   and mirror saved by the decoy test (`ajuste_A*.json`), at amplitude `amplitud_pose_A`; same pose for the three amplitudes;
+2. at the 7 point-spectrum positions over the molecule (the same as the calibration), simulated against measured Δf(z):
+   rms residual in Hz with a common height offset (global rms criterion), and
+   Pearson r between the measured and simulated well height (first local minimum).
+Each metric takes, per candidate, the best of 2 faces × 3 amplitudes. Criterion fixed before running.
 """
 import json
 import sys

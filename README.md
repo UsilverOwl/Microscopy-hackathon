@@ -81,7 +81,7 @@ Order: `p1_construir_pilas.py` (stacks) → `p2_senuelos.py` (decoys) → `p2_va
 `p3_recuperacion_sintetica.py` (group library, synthetic test) → `p4_aplicacion_sitio.py` (site on the measured
 stack) → `p7`–`p9` (point spectra) → `p10` (PTCDA) → `p11`–`p15` (known molecules, atom descriptors, detectability)
 → `p17`, `p18` (DFT electrostatics) → `p20_fdbm.py` (full-density model) → `p21_ml_sitio.py` (classifier) → `fig_*.py` (figures).
-Code comments, some identifiers and table column names are in Spanish; figures and deliverables are in English.
+Script and module headers are in English; inline comments, some identifiers and table column names are in Spanish; figures and deliverables are in English.
 
 ## License
 

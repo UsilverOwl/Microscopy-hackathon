@@ -1,7 +1,7 @@
-"""Descriptores físicos extraídos de la pila Δf(x, y, z), sin simulador.
+"""Physical descriptors extracted from the Δf(x, y, z) stack, without a simulator.
 
-Mapa del mínimo de Δf(z) por píxel: al acercar la punta, Δf baja (atracción) y luego sube (repulsión de
-Pauli). La altura z* del mínimo es mayor donde el átomo de debajo está más alto (Schuler et al. 2013,
+Map of the Δf(z) minimum per pixel: as the tip approaches, Δf drops (attraction) and then rises (Pauli repulsion).
+The height z* of the minimum is larger where the atom below is higher (Schuler et al. 2013,
 doi:10.1103/PhysRevLett.111.106103; van der Heijden et al. 2016, doi:10.1021/acsnano.6b03644).
 """
 from __future__ import annotations

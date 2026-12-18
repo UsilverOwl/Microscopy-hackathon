@@ -1,11 +1,10 @@
-"""N4: recuperación sintética por sitio (pruebas V0 y V1).
+"""Synthetic recovery test at the site (tests V0 and V1).
 
-Uso: python -u scripts/p3_recuperacion_sintetica.py
-Caso sintético = recorte del sitio de la simulación de un grupo R verdadero, con cara, amplitud, altura,
-desplazamiento y deriva sorteados, más ruido correlacionado. El método lo analiza a ciegas: para cada grupo
-candidato maximiza la ZNCC media por corte sobre cara, amplitud, altura y desplazamiento común, y convierte las
-puntuaciones en probabilidades con una temperatura ajustada en el conjunto de calibración (semilla distinta).
-Los umbrales de `configs/validacion.yaml` se leen y se comparan; no se modifican.
+Usage: python -u scripts/p3_recuperacion_sintetica.py
+Synthetic case = site crop of the simulation of a true group R, with random face, amplitude, height, shift and drift,
+plus correlated noise. The method analyses it blind: for each candidate group it maximises the mean per-slice ZNCC
+over face, amplitude, height and common shift, and turns the scores into probabilities with a temperature fitted on
+the calibration set (different seed). The thresholds in `configs/validacion.yaml` are read and compared, never changed.
 """
 import sys
 from multiprocessing import Pool

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# C2: ESP ωB97X-D4/def2-TZVP con Multiwfn (modo 5: origen, paso y número de puntos, en bohr; usa LIBRETA).
+# DFT electrostatics: ωB97X-D4/def2-TZVP ESP with Multiwfn (mode 5: origin, step and number of points, in bohr; uses LIBRETA).
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export OMP_NUM_THREADS=4 MULTIWFN_TIMEOUT=14400
 for g in "$@"; do

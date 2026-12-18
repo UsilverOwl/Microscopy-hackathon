@@ -1,7 +1,7 @@
-"""Simulaciones de las variantes con parámetros de punta distintos de los del método (para la prueba V1).
+"""Simulations of the variants with tip parameters different from the method's (for test V1).
 
-Uso: python -u scripts/p3_sims_desajuste.py
-Reutiliza las geometrías ya alineadas de `variantes.salida` y la misma caja; escribe df_k<k>_q<q>_A<a>.npz.
+Usage: python -u scripts/p3_sims_desajuste.py
+Reuses the already aligned geometries of `variantes.salida` and the same box; writes df_k<k>_q<q>_A<a>.npz.
 """
 import sys
 from multiprocessing import Pool

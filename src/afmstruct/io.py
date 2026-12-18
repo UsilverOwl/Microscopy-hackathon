@@ -1,11 +1,11 @@
-"""Lectura de imágenes GXSM (NetCDF3 clásico, `.nc`) del dataset HR-AFM de Murchison.
+"""Reading of GXSM images (classic NetCDF3, `.nc`) of the Murchison HR-AFM dataset.
 
-Formato verificado en la fase 1 sobre los archivos reales (ver NOTAS_FASE_1.md):
-- `FloatField` (time, value, dimy, dimx) guarda datos crudos; el valor físico es
-  `FloatField * dz`, con la unidad indicada en el atributo `unit` de `FloatField`
-  (el atributo `var_units_hint` lo dice: "multiply by dz-unit").
-- `dimx`, `dimy`: posiciones de píxel en Å sin offset; `offsetx/offsety` en Å.
-- Metadatos de la PLL (Red Pitaya PAC-PLL) en variables `JSON_RedPACPALL_*`.
+Format checked on the real files in phase 1:
+- `FloatField` (time, value, dimy, dimx) stores raw data; the physical value is
+  `FloatField * dz`, with the unit given in the `unit` attribute of `FloatField`
+  (the `var_units_hint` attribute says so: "multiply by dz-unit").
+- `dimx`, `dimy`: pixel positions in Å without offset; `offsetx/offsety` in Å.
+- PLL metadata (Red Pitaya PAC-PLL) in the `JSON_RedPACPALL_*` variables.
 """
 from __future__ import annotations
 

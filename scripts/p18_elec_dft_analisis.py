@@ -1,11 +1,11 @@
-"""C2: análisis de las simulaciones con potencial DFT y punta dz² (scripts/p17_elec_dft.py).
+"""Analysis of the simulations with the DFT potential and a dz² tip (scripts/p17_elec_dft.py).
 
-Uso: python -u scripts/p18_elec_dft_analisis.py
-(0) Signo: Pearson entre FFel_z (potencial DFT, punta dz²) y FFel_z (cargas de xTB, punta s, v3) a 3 Å sobre el plano.
-(a) Separación NH2–OH y demás parejas en el sitio, métrica de B1 v3 (contraste normalizado por corte), dispersión
-    molesta = las dos rigideces de la punta; con −0,1 e frente a 0 e.
-(b) Pila real de M4: el método de N5 v2 (`p4_aplicacion_sitio.py`) con estas simulaciones, A = 1,25 Å.
-Criterio en informes/PLAN_VIGENTE.md (C2).
+Usage: python -u scripts/p18_elec_dft_analisis.py
+(0) Sign: Pearson between FFel_z (DFT potential, dz² tip) and FFel_z (xTB charges, s tip, v3) 3 Å above the plane.
+(a) NH2–OH and other pair separations at the site, with the detectability metric (normalised contrast per slice),
+    nuisance spread = the two tip stiffnesses; with −0.1 e against 0 e.
+(b) Measured stack of molecule 4: the site method (`p4_aplicacion_sitio.py`) with these simulations, A = 1.25 Å.
+Criterion fixed before running.
 """
 import importlib.util
 import itertools

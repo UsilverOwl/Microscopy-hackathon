@@ -1,8 +1,7 @@
-"""Construcción de pilas Δf(x, y, z) a partir de los barridos GXSM a altura constante.
+"""Building Δf(x, y, z) stacks from constant-height GXSM scans.
 
-Cada `.nc` es un mosaico: solo los píxeles con Topo == z_setpoint se midieron en ese barrido
-(NOTAS_FASE_1.md). Aquí se seleccionan los barridos de ventana completa que comparten ventana, se
-recortan, se ordenan por altura y se alinean lateralmente.
+Each `.nc` is a mosaic: only the pixels with Topo == z_setpoint were measured in that scan. Here the full-window
+scans that share a window are selected, cropped, sorted by height and aligned laterally.
 """
 from __future__ import annotations
 

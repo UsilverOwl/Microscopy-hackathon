@@ -1,9 +1,9 @@
-"""N13: curvas puntuales Δf(z) e I(z) de M4 (archivos .vpdata): posición sobre la pila, altura del mínimo de Δf
-en cada punto y comprobación de la escala de corriente frente a las imágenes.
+"""Δf(z) and I(z) point spectra of molecule 4 (.vpdata files): position on the stack, height of the Δf minimum at each
+point, and check of the current scale against the images.
 
-Uso: python scripts/p7_vpdata_M4.py
-Cada archivo recorre Z dos veces despacio (bajada y subida, 1000 puntos cada una); el mínimo se estima en las
-dos por separado y su semidiferencia se da como incertidumbre.
+Usage: python scripts/p7_vpdata_M4.py
+Each file sweeps Z twice, slowly (approach and retract, 1000 points each); the minimum is estimated on both separately
+and half their difference is given as the uncertainty.
 """
 import glob
 import json

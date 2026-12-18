@@ -1,6 +1,6 @@
-"""Figura de la prueba de ppafm (fase 0): cortes de Δf simulado de PTCDA a varias alturas.
+"""Figure for the ppafm smoke test (phase 0): simulated Δf slices of PTCDA at several heights.
 
-Uso: python fase0_plot_ppafm_test.py <ruta df sin extensión> <png salida>
+Usage: python fase0_plot_ppafm_test.py <df path without extension> <output png>
 """
 import sys
 

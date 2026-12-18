@@ -1,11 +1,11 @@
-"""Extrae las estructuras químicas de la Fig. 10 del PSJ directamente de los gráficos vectoriales del PDF.
+"""Extracts the chemical structures of Fig. 10 of the reference article directly from the PDF vector graphics.
 
-En el PDF cada enlace es un cuadrilátero relleno (exportación tipo ChemDraw). Aquí se leen esos cuadriláteros
-con `mutool draw -F trace`, se convierten en segmentos y se reconstruye el grafo: vértices = extremos que
-coinciden, doble enlace = dos segmentos paralelos y próximos. No interviene ninguna lectura a ojo de la
-conectividad; solo la identidad de las etiquetas de texto (R, O, OH), que en el PDF son contornos de letra.
+In the PDF each bond is a filled quadrilateral (ChemDraw-style export). These quadrilaterals are read with
+`mutool draw -F trace`, turned into segments, and the graph is rebuilt: vertices = matching end points, double bond =
+two close parallel segments. No connectivity is read by eye; only the identity of the text labels (R, O, OH), which
+in the PDF are glyph outlines.
 
-Uso: python scripts/p1_extraer_estructuras_pdf.py
+Usage: python scripts/p1_extraer_estructuras_pdf.py
 """
 import re
 import subprocess

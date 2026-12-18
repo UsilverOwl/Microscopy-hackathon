@@ -1,7 +1,7 @@
-"""TOAT y H2Pc medidas con el recorte del sitio de B3 marcado (inglés, diapositivas).
-Uso: python scripts/fig_conocidas_sitio.py → results/figures/conocidas_sitio_en.png
-Entradas: sims/paquete4/sims/<mol>/experimento_remuestreado.npz (p12) y results/tables/p15_sitio_conocidas_cortes.csv
-(centro y radio del recorte en la pose primaria = mejor registro global de p12)."""
+"""Slide figure (English): measured TOAT and H2Pc with the test-site crop marked.
+Usage: python scripts/fig_conocidas_sitio.py → results/figures/conocidas_sitio_en.png
+Inputs: sims/paquete4/sims/<mol>/experimento_remuestreado.npz (p12) and results/tables/p15_sitio_conocidas_cortes.csv
+(crop centre and radius in the primary pose = best global registration of p12)."""
 import sys
 from pathlib import Path
 

@@ -1,11 +1,11 @@
-"""Molécula objetivo frente a moléculas señuelo, con dos métricas: ZNCC de ventana completa y ZNCC local
-(filtro laplaciano de gaussiana + máscara de la molécula). Exploratoria; no ordena candidatas reales.
+"""Target molecule against decoy molecules, with two metrics: full-window ZNCC and local ZNCC
+(Laplacian-of-Gaussian filter + molecule mask). Exploratory; it does not rank real candidates.
 
-Uso: python -u scripts/p2_senuelos.py [configs/simulacion.yaml]
-Reanudable: reutiliza las simulaciones y los ajustes ya escritos en `senuelos.salida`.
-Mismo espacio de búsqueda para todos: 2 caras × amplitudes × espejo × giro libre (grueso y afinado) × desfase en z.
-v2 (2026-12-16): se retiró la restricción de giro por silueta de la v1; la revisión de código mostró que dejaba
-fuera la orientación óptima del objetivo (la máscara de la simulación, sin ruido, se hinchaba).
+Usage: python -u scripts/p2_senuelos.py [configs/simulacion.yaml]
+Resumable: reuses the simulations and fits already written in `senuelos.salida`.
+Same search space for all: 2 faces × amplitudes × mirror × free rotation (coarse and refined) × z offset.
+v2 (16 Dec 2026): the silhouette-based rotation restriction of v1 was removed; code review showed it excluded the
+optimal orientation of the target (the noise-free simulation mask was inflated).
 """
 import json
 import sys

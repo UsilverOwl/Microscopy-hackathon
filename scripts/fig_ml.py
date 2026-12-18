@@ -1,13 +1,13 @@
-"""Figuras del clasificador entrenado con simulaciones (diapositivas, inglés).
+"""Figures of the classifier trained on simulations (slides, English).
 
-Uso: python scripts/fig_ml.py → results/figures/ml_en.png, results/figures/ml_descriptores_en.png
-Entradas (scripts/p21_ml_sitio.py, configs/ml.yaml): results/tables/p21_ml_visto_frente_no_visto.csv,
+Usage: python scripts/fig_ml.py → results/figures/ml_en.png, results/figures/ml_descriptores_en.png
+Inputs (scripts/p21_ml_sitio.py, configs/ml.yaml): results/tables/p21_ml_visto_frente_no_visto.csv,
 p21_ml_metricas.csv, p21_ml_qtaim_xtb_frente_dft.csv, p21_ml_descriptores_medibles.csv.
-ml_en.png (a) grupo exacto con simulador visto y no visto (punta cargada D1, otros confórmeros D3), modelo frente a ZNCC;
-          (b) exactitud balanceada por nivel químico con punta o confórmero no vistos; azar discontinuo.
-ml_descriptores_en.png (c) QTAIM sobre la función de onda xTB frente a ωB97X-D4 (233 BCP, misma geometría);
-          (d) Spearman entre lo predicho desde la imagen y lo verdadero para grupos nunca vistos; umbral fijado 0,7.
-Barras de error: IC 95 % por remuestreo de grupos.
+ml_en.png (a) exact group with a seen and an unseen simulator (charged tip D1, other conformers D3), model against ZNCC;
+          (b) balanced accuracy per chemical level with an unseen tip or conformer; chance dashed.
+ml_descriptores_en.png (c) QTAIM on the xTB wavefunction against ωB97X-D4 (233 BCPs, same geometry);
+          (d) Spearman between predicted-from-image and true values for never-seen groups; pre-set threshold 0.7.
+Error bars: 95 % CI by resampling groups.
 """
 import sys
 from pathlib import Path

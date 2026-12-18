@@ -1,16 +1,16 @@
-"""A9, pasos (c)–(e): descriptores por átomo en moléculas conocidas y su relación con el elemento y con la DFT.
+"""Per-atom descriptors on known molecules and their relation to the element and to the DFT density.
 
-Uso: python -u scripts/p13_descriptores_atomo.py
-Entradas: pose de `p12_registro_conocidas.py` (results/tables/p12_poses_conocidas.json); pila remuestreada al paso de la
-simulación; geometría de la simulación; cálculos de ORCA (sims/paquete4/orca/<mol>/: sp.out con cargas de Hirshfeld,
-CPprop.txt de Multiwfn, density.cub y totesp.cub). Criterio en `informes/PLAN_VIGENTE.md`, tarea A9 (fijado antes de medir).
+Usage: python -u scripts/p13_descriptores_atomo.py
+Inputs: pose from `p12_registro_conocidas.py` (results/tables/p12_poses_conocidas.json); stack resampled to the
+simulation step; simulation geometry; ORCA calculations (sims/paquete4/orca/<mol>/: sp.out with Hirshfeld charges,
+Multiwfn CPprop.txt, density.cub and totesp.cub). Criterion fixed before measuring.
 
-Por átomo pesado:
-- medidos (media 3×3 px en la posición del átomo, en la pila medida): Δf y −LoG en el corte central; Δf y −LoG en el
-  primer corte; corriente en el corte central; altura del mínimo de Δf (si la pila lo cruza ahí).
-- DFT: carga de Hirshfeld; densidad y potencial electrostático a 3 Å sobre el átomo (normal al plano molecular);
-  ρ, ∇²ρ y elipticidad medias en los puntos críticos de sus enlaces con átomos pesados.
-- geometría: distancia al centroide de la molécula y número de vecinos pesados.
+Per heavy atom:
+- measured (3×3 px mean at the atom position, on the measured stack): Δf and −LoG in the central slice; Δf and −LoG in
+  the first slice; current in the central slice; height of the Δf minimum (if the stack crosses it there).
+- DFT: Hirshfeld charge; density and electrostatic potential 3 Å above the atom (normal to the molecular plane);
+  mean ρ, ∇²ρ and ellipticity at the critical points of its bonds to heavy atoms.
+- geometry: distance to the molecule centroid and number of heavy neighbours.
 """
 import json
 import re

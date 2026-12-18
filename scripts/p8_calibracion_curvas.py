@@ -1,11 +1,11 @@
-"""Plan vigente, paso 1b: calibración de amplitud y altura con las curvas puntuales Δf(z) de M4.
+"""Amplitude and height calibration with the Δf(z) point spectra of molecule 4.
 
-Uso: python -u scripts/p8_calibracion_curvas.py
-Dato: las curvas del barrido 748 sobre la molécula, menos la curva media del sustrato (fondo de largo alcance) y
-con el cero en el valor lejano de cada curva. Se comparan EN HERCIOS, sin escala libre, con la Δf(z) simulada
-(variante R = H) en los mismos puntos. Parámetros libres: un desfase de altura común a todos los puntos; se
-informa el residuo para cada cara, punta y amplitud. La posición de los puntos sobre la molécula sale de la pose
-del registro global de la pila (como en N5) y del desplazamiento medido entre los barridos 731 y 748.
+Usage: python -u scripts/p8_calibracion_curvas.py
+Data: the curves of scan 748 over the molecule, minus the mean substrate curve (long-range background) and with zero
+at each curve's far value. They are compared IN HERTZ, with no free scale, to the simulated Δf(z) (variant R = H) at the
+same points. Free parameters: one height offset common to all points; the residual is reported for each face, tip and
+amplitude. The positions of the points on the molecule come from the global registration pose of the stack and from
+the shift measured between scans 731 and 748.
 """
 import glob
 import json

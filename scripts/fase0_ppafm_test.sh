@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Fase 0: prueba mínima de ppafm con el ejemplo oficial PTCDA_single (ppafm v0.4.1).
-# Uso (desde la raíz del repo): micromamba run -n afm bash scripts/fase0_ppafm_test.sh
-# Parámetros = los del run.sh oficial: klat 0.5 N/m, carga punta -0.10 e, amplitudes 0.5 y 2.0 Å.
+# Phase 0: minimal ppafm test with the official PTCDA_single example (ppafm v0.4.1).
+# Usage (from the repository root): micromamba run -n afm bash scripts/fase0_ppafm_test.sh
+# Parameters = those of the official run.sh: klat 0.5 N/m, tip charge -0.10 e, amplitudes 0.5 and 2.0 Å.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WD="$ROOT/sims/fase0_ptcda"

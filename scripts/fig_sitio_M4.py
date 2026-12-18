@@ -1,13 +1,13 @@
-"""Figura del sitio de la molécula 4: diferencia de ZNCC de cada grupo R frente a R = H, con su dispersión entre alturas.
+"""Figure of the site of molecule 4: ZNCC difference of each group R against R = H, with its spread over heights.
 
-Uso: python scripts/fig_sitio_M4.py
-Entrada: results/tables/p4_aplicacion_M4_sitio_dif_vs_H.csv (de scripts/p4_aplicacion_sitio.py, pose ajustada con los 11 cortes).
-Salida: results/figures/nb02_sitio_M4.png (español, cuaderno 02) y nb02_sitio_M4_en.png (inglés, diapositivas).
+Usage: python scripts/fig_sitio_M4.py
+Input: results/tables/p4_aplicacion_M4_sitio_dif_vs_H.csv (from scripts/p4_aplicacion_sitio.py, pose fitted on all 11 slices).
+Output: results/figures/nb02_sitio_M4.png (Spanish, notebook 02) and nb02_sitio_M4_en.png (English, slides).
 
-Barras: media de (ZNCC_R − ZNCC_H) sobre los 11 cortes de la pila. Barras de error: desviación estándar entre cortes
-(dispersión, no error típico: los cortes de una misma pila no son independientes, así que sd/√11 sería optimista).
-Número sobre cada barra: cortes en los que el grupo supera a H. Amplitud de la simulación: la del instrumento
-(1,25 Å pico a pico en ppafm, D19).
+Bars: mean of (ZNCC_R − ZNCC_H) over the 11 slices of the stack. Error bars: standard deviation between slices
+(spread, not standard error: slices of one stack are not independent, so sd/√11 would be optimistic).
+Number above each bar: slices in which the group beats H. Simulation amplitude: the instrument's
+(1.25 Å peak to peak in ppafm).
 """
 import sys
 from pathlib import Path

@@ -1,12 +1,12 @@
-"""B3: el método del sitio aplicado a moléculas medidas de estructura conocida (TOAT y H2Pc, BNL Box).
+"""The site method applied to measured molecules of known structure (TOAT and H2Pc, BNL Box).
 
-Uso: python -u scripts/p15_sitio_conocidas.py
-Para cada molécula se cambia UN átomo del sitio (TOAT: el O de un carbonilo por S, NH, CH2 exocíclico o CH2 sp3;
-H2Pc: un N meso por CH) y se pregunta si el método, con la pose de la molécula verdadera (p12), prefiere la verdad.
-Igual que N5 v2 en M4: ZNCC por corte de Δf en un recorte de `radio_A` alrededor del sitio, desplazamiento local común
-de ± `busqueda_local_px` y desfase de altura propio de cada candidata. Todas las candidatas se simulan en el mismo
-marco y la misma caja que la verdad (superpuestas por Kabsch sobre el esqueleto común).
-Criterio en informes/PLAN_VIGENTE.md (B3), fijado antes de correr.
+Usage: python -u scripts/p15_sitio_conocidas.py
+For each molecule ONE site atom is changed (TOAT: a carbonyl O by S, NH, exocyclic CH2 or sp3 CH2;
+H2Pc: a meso N by CH) and we ask whether the method, with the pose of the true molecule (p12), prefers the truth.
+As for molecule 4: per-slice ZNCC of Δf in a crop of `radio_A` around the site, common local shift of
+± `busqueda_local_px` and a height offset per candidate. All candidates are simulated in the same frame and box
+as the truth (superposed by Kabsch on the common skeleton).
+Criterion fixed before running.
 """
 import ast
 from types import SimpleNamespace

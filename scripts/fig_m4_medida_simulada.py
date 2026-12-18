@@ -1,8 +1,8 @@
-"""Molécula 4: pila medida y simulación colocada con la pose del registro, a las mismas alturas (inglés, diapositivas).
+"""Molecule 4: measured stack and simulation placed with the registration pose, at the same heights (English, slides).
 
-Uso: python scripts/fig_m4_medida_simulada.py
-Usa el registro de `p4_aplicacion_sitio.py` (variante R = H, v3, cara «abajo», A = 1,25 Å, los 11 cortes) y
-`score.apply_pose`. Salidas: results/figures/m4_medida_en.png (solo la pila medida) y m4_medida_simulada_en.png.
+Usage: python scripts/fig_m4_medida_simulada.py
+Uses the registration of `p4_aplicacion_sitio.py` (variant R = H, v3, face "down", A = 1.25 Å, all 11 slices) and
+`score.apply_pose`. Outputs: results/figures/m4_medida_en.png (measured stack only) and m4_medida_simulada_en.png.
 """
 import importlib.util
 import sys

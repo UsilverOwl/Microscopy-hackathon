@@ -1,8 +1,8 @@
-"""Crea o verifica data/raw/MANIFEST.csv (ruta, tamaño, SHA-256, fecha de registro, origen).
+"""Creates or checks data/raw/MANIFEST.csv (path, size, SHA-256, registration date, source).
 
-Uso:  python scripts/fase1_manifest.py crear      -> escribe el manifiesto
-      python scripts/fase1_manifest.py verificar  -> comprueba que data/raw no cambió (incluye los datos de BNL Box,
-                                                     registrados en data/processed/bnlbox_2026_MANIFEST.csv)
+Usage:  python scripts/fase1_manifest.py crear      -> writes the manifest
+        python scripts/fase1_manifest.py verificar  -> checks that data/raw has not changed (includes the BNL Box data,
+                                                       registered in data/processed/bnlbox_2026_MANIFEST.csv)
 """
 import csv, datetime, hashlib, pathlib, sys
 

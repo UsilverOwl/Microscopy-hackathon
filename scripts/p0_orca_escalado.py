@@ -1,8 +1,8 @@
-"""Paquete 0: escalado de ORCA en paralelo sobre una molécula del tamaño de las candidatas.
+"""Parallel scaling of ORCA on a molecule the size of the candidates (environment check).
 
-Uso: python scripts/p0_orca_escalado.py            (lee configs/orca.yaml)
-Genera la geometría con RDKit (ETKDG + MMFF, semilla fija), corre un EnGrad por cada nº de procesos,
-uno tras otro, y escribe results/tables/p0_orca_escalado.csv.
+Usage: python scripts/p0_orca_escalado.py            (reads configs/orca.yaml)
+Builds the geometry with RDKit (ETKDG + MMFF, fixed seed), runs one EnGrad per number of processes, one after the
+other, and writes results/tables/p0_orca_escalado.csv.
 """
 import re
 import subprocess

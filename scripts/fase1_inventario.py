@@ -1,7 +1,7 @@
-"""Fase 1: inventario de todas las imágenes GXSM (.nc) del dataset. SOLO LECTURA sobre data/raw.
+"""Phase 1: inventory of every GXSM image (.nc) in the dataset. READ-ONLY on data/raw.
 
-Uso: python scripts/fase1_inventario.py [configs/fase1.yaml]
-Salidas: una fila por imagen (inventario_csv) y una fila por barrido (barridos_csv).
+Usage: python scripts/fase1_inventario.py [configs/fase1.yaml]
+Outputs: one row per image (inventario_csv) and one row per scan (barridos_csv).
 """
 import sys
 from multiprocessing import Pool

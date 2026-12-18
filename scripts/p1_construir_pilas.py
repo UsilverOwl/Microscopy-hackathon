@@ -1,8 +1,8 @@
-"""Paquete 1: construye las pilas Δf(x, y, z) y el mapa del mínimo de Δf(z) de las moléculas de configs/pilas.yaml.
+"""Builds the Δf(x, y, z) stacks and the map of the Δf(z) minimum for the molecules in configs/pilas.yaml.
 
-Uso: python scripts/p1_construir_pilas.py [configs/pilas.yaml]
-Lee data/raw (solo lectura) y results/tables/inventario_barridos.csv; escribe data/processed/pilas/,
-data/processed/descriptores/ y results/tables/p1_pilas_resumen.csv.
+Usage: python scripts/p1_construir_pilas.py [configs/pilas.yaml]
+Reads data/raw (read-only) and results/tables/inventario_barridos.csv; writes data/processed/pilas/,
+data/processed/descriptores/ and results/tables/p1_pilas_resumen.csv.
 """
 import json
 import subprocess

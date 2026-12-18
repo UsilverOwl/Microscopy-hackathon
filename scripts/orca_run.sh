@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Ejecuta ORCA 6.1.1 (serie o paralelo) en servidor-calculo con el entorno correcto y prioridad baja.
-# Uso: scripts/orca_run.sh <entrada.inp>      (el nº de procesos se fija en la entrada: %pal nprocs N end)
-# La salida va a <entrada>.out, en la carpeta de la entrada.
+# Runs ORCA 6.1.1 (serial or parallel) on the compute server with the right environment and low priority.
+# Usage: scripts/orca_run.sh <input.inp>      (number of processes set in the input: %pal nprocs N end)
+# Output goes to <input>.out, in the input's folder.
 #
-# Por qué hace falta este envoltorio (diagnóstico del 2026-12-15):
-#   ~/.openmpi/mca-params.conf fija mca_base_env_list con LD_LIBRARY_PATH=~/soft/openmpi/lib, pero las
-#   bibliotecas están en lib64; mpirun impone ese valor a los procesos hijos y no encuentran libmpi.so.40.
-#   Aquí se sobrescribe con la variable OMPI_MCA_mca_base_env_list, que tiene prioridad sobre ese archivo.
-# --bind-to none: por defecto mpirun fija los procesos a los primeros núcleos; con varios trabajos ORCA a la
-#   vez todos caerían sobre los mismos núcleos. Sin fijación, el planificador los reparte.
+# Why this wrapper is needed (diagnosed 2026-12-15):
+#   ~/.openmpi/mca-params.conf sets mca_base_env_list with LD_LIBRARY_PATH=~/soft/openmpi/lib, but the
+#   libraries are in lib64; mpirun imposes that value on child processes and they cannot find libmpi.so.40.
+#   Here it is overridden with OMPI_MCA_mca_base_env_list, which takes precedence over that file.
+# --bind-to none: by default mpirun pins processes to the first cores; with several ORCA jobs at once they would
+#   all land on the same cores. Without pinning, the scheduler spreads them.
 set -euo pipefail
 ORCA_DIR="${ORCA_DIR:-$HOME/soft/orca}"
 OMPI_DIR="${OMPI_DIR:-$HOME/soft/openmpi}"

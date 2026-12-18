@@ -1,12 +1,12 @@
-"""Figura de A9 para las diapositivas: la imagen sigue a la densidad DFT, no al elemento.
+"""Slide figure: the image follows the DFT density, not the element.
 
-Uso: python scripts/fig_descriptores_atomo.py
-Entradas: results/tables/p13_clases_simetria.csv (medias por clase de simetría) y p13_separacion_elemento.csv
-(de scripts/p13_descriptores_atomo.py). Salida: results/figures/p13_descriptores_en.png (inglés, para las diapositivas).
-Izquierda: Δf en el corte central frente a la densidad ωB97X-D4/def2-TZVP a 3 Å sobre el átomo, ambos estandarizados
-dentro de cada molécula, una marca por clase de átomos equivalentes por simetría (n = 18).
-Derecha: AUC de heteroátomo frente a carbono, entrenando en una molécula y probando en la otra; barras = IC 95 %
-por bootstrap por átomo (optimista: los átomos de una clase no son independientes).
+Usage: python scripts/fig_descriptores_atomo.py
+Inputs: results/tables/p13_clases_simetria.csv (means per symmetry class) and p13_separacion_elemento.csv
+(from scripts/p13_descriptores_atomo.py). Output: results/figures/p13_descriptores_en.png.
+Left: Δf in the central slice against the ωB97X-D4/def2-TZVP density 3 Å above the atom, both standardised within
+each molecule, one marker per class of symmetry-equivalent atoms (n = 18).
+Right: AUC of heteroatom against carbon, training on one molecule and testing on the other; bars = 95 % CI by
+bootstrap over atoms (optimistic: atoms of one class are not independent).
 """
 import sys
 from pathlib import Path

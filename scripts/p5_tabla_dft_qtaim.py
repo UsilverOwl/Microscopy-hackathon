@@ -1,10 +1,10 @@
-"""N6: tabla resumen de DFT y QTAIM para las variantes calculadas con scripts/p5_orca_qtaim.py.
+"""Summary table of DFT and QTAIM for the variants computed with scripts/p5_orca_qtaim.py.
 
-Uso: python scripts/p5_tabla_dft_qtaim.py
-Por variante: energías; altura del sustituyente sobre el plano medio de los átomos pesados del esqueleto; y, del
-análisis QTAIM (Multiwfn, `CPprop.txt`), el punto crítico de enlace más cercano al punto medio del enlace
-anillo–R, con ρ, ∇²ρ y elipticidad; recuento de puntos críticos por tipo y de puntos críticos de enlace que no
-corresponden a ningún enlace covalente (contactos no covalentes, p. ej. enlaces de hidrógeno o contactos H···H).
+Usage: python scripts/p5_tabla_dft_qtaim.py
+Per variant: energies; height of the substituent above the mean plane of the skeleton heavy atoms; and, from the
+QTAIM analysis (Multiwfn, `CPprop.txt`), the bond critical point closest to the midpoint of the ring–R bond, with ρ,
+∇²ρ and ellipticity; count of critical points by type and of bond critical points that match no covalent bond
+(non-covalent contacts, e.g. hydrogen bonds or H···H contacts).
 """
 import re
 import sys

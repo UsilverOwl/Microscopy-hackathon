@@ -1,12 +1,13 @@
-"""Figuras de B1 v3 y B3 para las diapositivas (inglés), con el estilo de diapositiva de `afmstruct.plots`.
+"""Slide figures (English) for the detectability bound and the known-molecule site test, in the slide style of
+`afmstruct.plots`.
 
-Uso: python scripts/fig_limites_sitio.py
-Entradas: results/tables/p14_detectabilidad_v3.csv (scripts/p14_detectabilidad.py) y p15_sitio_conocidas.csv
-(scripts/p15_sitio_conocidas.py). Salidas: results/figures/p14_detectabilidad_en.png, p15_sitio_conocidas_en.png.
-B1: triángulo inferior de la matriz de separación (mediana de d_molesto; < 1 no separable, 1–2 marginal, ≥ 2
-separable, criterio previo), escala secuencial de un solo tono en tres tramos y el valor en cada celda.
-B3: diferencia verdad − candidata en el sitio, media ± sd entre los 8 cortes, en la pose primaria (mejor registro
-global de p12); puntos grises = las otras cinco combinaciones de cara y amplitud; «n/8» = cortes en que gana la verdad.
+Usage: python scripts/fig_limites_sitio.py
+Inputs: results/tables/p14_detectabilidad_v3.csv (scripts/p14_detectabilidad.py) and p15_sitio_conocidas.csv
+(scripts/p15_sitio_conocidas.py). Outputs: results/figures/p14_detectabilidad_en.png, p15_sitio_conocidas_en.png.
+Detectability: lower triangle of the separation matrix (median of d_molesto; < 1 not separable, 1–2 marginal, ≥ 2
+separable, criterion fixed beforehand), single-hue sequential scale in three bands, value in each cell.
+Known molecules: truth − candidate difference at the site, mean ± sd over the 8 slices, in the primary pose (best
+global registration of p12); grey points = the other five face–amplitude combinations; "n/8" = slices the truth wins.
 """
 import sys
 from pathlib import Path

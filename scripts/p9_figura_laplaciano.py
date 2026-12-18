@@ -1,10 +1,10 @@
-"""Plan vigente, paso P2c: laplaciano de la densidad electrónica en el sitio estudiado, por grupo R.
+"""Laplacian of the electron density at the studied site, per group R.
 
-Uso: python -u scripts/p9_figura_laplaciano.py
-Para H, NH2, OH y SH dibuja ∇²ρ (ωB97X-D4/def2-TZVP, cubo de Multiwfn) sobre el plano local del anillo bencénico que
-lleva el sustituyente, en la MISMA orientación y escala que el recorte medido de M4 (pose de P1b, cara de
-`figura_laplaciano`). Es una figura explicativa: la punta no mide ∇²ρ, y una línea nítida en AFM con punta CO no es un
-camino de enlace. No entra en ninguna puntuación.
+Usage: python -u scripts/p9_figura_laplaciano.py
+For H, NH2, OH and SH it draws ∇²ρ (ωB97X-D4/def2-TZVP, Multiwfn cube) on the local plane of the benzene ring that
+carries the substituent, in the SAME orientation and scale as the measured crop of molecule 4 (calibration pose, face
+from `figura_laplaciano`). It is an explanatory figure: the tip does not measure ∇²ρ, and a sharp line in CO-tip AFM
+is not a bond path. It enters no score.
 """
 import sys
 from pathlib import Path

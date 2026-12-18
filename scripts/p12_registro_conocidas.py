@@ -1,10 +1,10 @@
-"""A9, paso (b): simulación de H2Pc y TOAT y colocación de su estructura sobre la pila medida.
+"""Simulation of H2Pc and TOAT and placement of their structure on the measured stack.
 
-Uso: python -u scripts/p12_registro_conocidas.py
-Mismo método que N1 y P2e: ppafm (punta 0,5 N/m sin carga, tres amplitudes pico a pico, dos caras), ZNCC local
-(−LoG + máscara), giro libre grueso y afinado, espejo, altura. La pila medida se remuestrea al paso de la simulación.
-Además de la mejor pose se guarda la mejor pose distinta (otro espejo, o giro que difiere más de
-`distintas_si_angulo_difiere_grados`), para el criterio (3) de A9.
+Usage: python -u scripts/p12_registro_conocidas.py
+Same method as the decoy test and the PTCDA validation: ppafm (0.5 N/m uncharged tip, three peak-to-peak amplitudes,
+two faces), local ZNCC (−LoG + mask), coarse and refined free rotation, mirror, height. The measured stack is
+resampled to the simulation step. Besides the best pose, the best distinct pose is kept (other mirror, or rotation
+differing by more than `distintas_si_angulo_difiere_grados`), for a pre-set robustness criterion.
 """
 import json
 import sys

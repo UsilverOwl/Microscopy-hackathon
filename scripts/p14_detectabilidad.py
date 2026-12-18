@@ -1,19 +1,19 @@
-"""B1: cota de detectabilidad del sitio de M4 y comprobación DFT de la electrostática que usa ppafm.
+"""Detectability bound at the site of molecule 4, and DFT check of the electrostatics ppafm uses.
 
-Uso: python -u scripts/p14_detectabilidad.py [--solo-dft]
-Criterio en informes/PLAN_VIGENTE.md (B1), fijado antes de calcular.
+Usage: python -u scripts/p14_detectabilidad.py [--solo-dft]
+Criterion fixed before computing.
 
-Parte 1 (simulaciones ya hechas): para cada pareja de grupos R, en el recorte del sitio, a la amplitud del instrumento
-(1,25 Å pico a pico en ppafm), cortes a las separaciones de la pila de M4 y altura z0 en 3,0–3,8 Å:
-  D_AB  = mediana sobre ajustes molestos ν de ‖x_A,ν − x_B,ν‖ (Δf en Hz, restada la media de cada corte);
-  D_A   = mediana sobre parejas ν ≠ ν' de ‖x_A,ν − x_A,ν'‖ (lo que se mueve el MISMO grupo con la punta o el confórmero);
-  ruido = σ·√N_eff, σ = 0,25 Hz, N_eff = píxeles × cortes / (2·1,5) (ruido correlacionado a lo largo de la línea);
-  d_ruido = D_AB / ruido, d_molesto = D_AB / max(D_A, D_B).
-Ajustes molestos ν: confórmero v3 con puntas (0,5; 0), (0,5; −0,1 e), (0,25; 0); confórmeros indep-43, c44, c45, c46
-con la punta del método (los que existan).
+Part 1 (existing simulations): for each pair of groups R, in the site crop, at the instrument's amplitude
+(1.25 Å peak to peak in ppafm), slices at the spacings of the molecule-4 stack and height z0 in 3.0–3.8 Å:
+  D_AB  = median over nuisance settings ν of ‖x_A,ν − x_B,ν‖ (Δf in Hz, each slice's mean removed);
+  D_A   = median over pairs ν ≠ ν' of ‖x_A,ν − x_A,ν'‖ (how much the SAME group moves with tip or conformer);
+  noise = σ·√N_eff, σ = 0.25 Hz, N_eff = pixels × slices / (2·1.5) (noise correlated along the scan line);
+  d_ruido = D_AB / noise, d_molesto = D_AB / max(D_A, D_B).
+Nuisance settings ν: v3 conformer with tips (0.5; 0), (0.5; −0.1 e), (0.25; 0); conformers indep-43, c44, c45, c46
+with the method's tip (those that exist).
 
-Parte 2 (capa DFT): ESP a 3 Å del plano local del sitio con las cargas de xTB (las que ppafm usa con punta cargada)
-frente al ESP de ωB97X-D4/def2-TZVP (cubos de `scripts/p14_esp_sitio.sh`), para H, NH2, OH y SH.
+Part 2 (DFT layer): ESP 3 Å from the local plane of the site with the xTB charges (those ppafm uses with a charged
+tip) against the ωB97X-D4/def2-TZVP ESP (cubes from `scripts/p14_esp_sitio.sh`), for H, NH2, OH and SH.
 """
 import functools
 import importlib.util

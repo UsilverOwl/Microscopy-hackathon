@@ -1,9 +1,9 @@
-"""Primera comparación simulación–experimento (exploratoria): molécula 4 del PSJ frente a la pila de M4.
+"""First simulation–measurement comparison (exploratory): molecule 4 of the article against the measured stack.
 
-Uso: python -u scripts/p2_primera_comparacion.py [configs/simulacion.yaml]
-NO es una validación ni ordena candidatas: no hay todavía error de modelo ni calibración (docs/04, §4).
-Para cada candidato, cara y amplitud: registro (rotación, espejo, desplazamiento, desfase en z) que maximiza la
-ZNCC media sobre los cortes. Mismo espacio de búsqueda para todos.
+Usage: python -u scripts/p2_primera_comparacion.py [configs/simulacion.yaml]
+NOT a validation and does not rank candidates: there was no model error or calibration yet.
+For each candidate, face and amplitude: registration (rotation, mirror, shift, z offset) that maximises the mean
+ZNCC over slices. Same search space for all.
 """
 import sys
 from multiprocessing import Pool

@@ -1,5 +1,5 @@
-"""Figuras del proyecto. Convenciones: Δf en gris (claro = más repulsivo), magnitudes en un solo tono
-secuencial, barra de escala en lugar de ejes en las imágenes, rejilla y ejes discretos."""
+"""Project figures. Conventions: Δf in grey (light = more repulsive), magnitudes in a single sequential hue, scale
+bar instead of axes on images, discreet grid and axes."""
 from __future__ import annotations
 
 import matplotlib.pyplot as plt

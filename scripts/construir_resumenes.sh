@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Construye los resúmenes de 2 páginas (ES y EN) a PDF. Uso: scripts/construir_resumenes.sh
-# Formato: carta, 10 pt, DejaVu Serif, márgenes de 2 cm (el de la primera versión, reconstruido el 16-12).
+# Builds the two-page summaries (ES and EN) as PDF. Usage: scripts/construir_resumenes.sh
+# Format: letter, 10 pt, DejaVu Serif, 1.6 cm margins.
 set -euo pipefail
 cd "$(dirname "$0")/../informes"
 P="$HOME/miniconda3/envs/docs/bin/pandoc"

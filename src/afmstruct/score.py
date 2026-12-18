@@ -1,8 +1,8 @@
-"""Comparación imagen experimental frente a simulada con una métrica definida (regla 8: nada a ojo).
+"""Comparison of the experimental image against the simulated one with a defined metric (nothing by eye).
 
-Métrica: correlación cruzada normalizada con media cero (ZNCC) por corte, promediada sobre la pila. Es
-invariante a escala y desplazamiento de Δf en cada corte: compara FORMA, no valores en Hz. Se usa así porque
-la amplitud de oscilación y la altura absoluta no se conocen.
+Metric: zero-mean normalised cross-correlation (ZNCC) per slice, averaged over the stack. It is invariant to scale
+and offset of Δf in each slice: it compares SHAPE, not values in Hz. It is used this way because the oscillation
+amplitude and the absolute height are not known.
 """
 from __future__ import annotations
 
